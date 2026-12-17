@@ -1,0 +1,16 @@
+<style>.gq-art{font-family:"DejaVu Sans Mono","Liberation Mono","Courier New",monospace;white-space:pre;line-height:1.1;margin:0}</style>
+<div class="layout">
+  <div class="columns">
+    <div class="column">
+      {% if error %}<span class="value value--small">{{ error | escape }}</span>
+      {% else %}<span class="value value--small">{{ quote.text | escape }}</span>
+      <span class="label">{% if quote.speaker %}{{ quote.speaker | escape }}, {{ quote.game | escape }} ({{ quote.year }}){% else %}{{ quote.game | escape }} ({{ quote.year }}){% endif %}</span>
+      {% endif %}
+      {% if fallback %}<span class="label label--small">Showing all games: your selection matched nothing</span>{% endif %}
+    </div>
+    {% if art and quote.text.size <= 110 %}<div class="column">
+      <div class="gq-box" style="border:2px solid #000;padding:6px;display:inline-block"><pre class="gq-art">{{ art | escape }}</pre></div>
+    </div>{% endif %}
+  </div>
+</div>
+<div class="title_bar"><span class="title">Game Quotes</span><span class="instance">{{ attribution | escape }}</span></div>

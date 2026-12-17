@@ -1,0 +1,27 @@
+---
+strategy: polling
+refresh_interval: 60
+variables:
+  quote:
+    id: abc1234567
+    text: Use <b>bold</b> & "quotes" wisely, friend.
+    speaker: Dr Example
+    game: Test Game
+    game_id: test_game
+    series: Test Series
+    series_id: test_series
+    year: 2001
+    art: lab-flask
+    source_url: https://en.wikiquote.org/w/index.php?oldid=1
+  art: |-
+          |   |
+          |   |
+          |   |
+          |   |
+         /     \
+        /  o    \
+       /     o   \
+      /   ~~~~~   \
+     /_____________\
+  attribution: Quotes from Wikiquote, CC BY-SA 4.0
+  fallback: false
