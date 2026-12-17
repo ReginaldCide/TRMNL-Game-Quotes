@@ -52,3 +52,10 @@ def test_error_and_fallback_messages():
     for layout in ("full", "half_horizontal", "half_vertical", "quadrant"):
         assert "Showing all games: your selection matched nothing" in render(layout, fb)
     assert "Showing all games" not in render("full", SAMPLE)
+
+
+def test_trmnlp_yml_matches_sample():
+    import yaml
+    cfg = yaml.safe_load(Path(".trmnlp.yml").read_text(encoding="utf-8"))
+    assert cfg["variables"]["art"] == SAMPLE["art"]
+    assert cfg["variables"]["quote"]["text"] == SAMPLE["quote"]["text"]
