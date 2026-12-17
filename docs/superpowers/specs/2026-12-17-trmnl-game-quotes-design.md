@@ -50,7 +50,10 @@ One entry per Wikiquote page:
   series: "Portal"              # display name for the series filter
   art: lab-flask                # key of a file in art/
   year: 2007                    # optional override if the page has no year category
+  section: "Half-Life 2 (2004)" # optional: one game's heading on a series page
 ```
+
+Select values in the plugin are ids that the build generates (lowercase, non-alphanumerics replaced by `_`), written as label/value pairs, so filtering compares ids, never display names.
 
 ### 2. Fetch: `tools/fetch.py`
 
@@ -71,6 +74,17 @@ Turns cached wikitext into candidates in `review/candidates.json`. Rules:
 - Each candidate gets a stable id (a hash of game and normalised text), so re-runs do not create duplicates.
 
 Wikiquote formatting varies between pages. The parser aims to be safe rather than complete: anything uncertain is flagged for review, not guessed.
+
+Formats confirmed on real pages (17 Dec 2026, via the API in a browser):
+
+- Character sections (for example Portal 2): `== GLaDOS ==` followed by `* quote` bullets. A section headed `Dialogue` holds exchanges and is skipped, as are `External links`, `See also`, `Cast` and `Taglines`.
+- Speaker lines (for example Half-Life): `: '''Name''': text`, where the name may be a link (`'''[[w:Wallace Breen|Wallace Breen]]'''`). Groups are separated by `<hr ...>` tags in several spellings. Within a group, any `:` line with no speaker continues the previous speaker. `::` lines are notes and are skipped. A group with more than one speaker is a dialogue exchange and is skipped.
+- Series pages hold several games, one per heading such as `== ''[[w:Half-Life 2|Half-Life 2]]'' (2004) ==`. A `games.yaml` entry can name a `section`, and the year can come from that heading.
+- Some titles redirect (Half-Life 2 redirects to a section of Half-Life), so the fetch follows redirects.
+- Stage directions appear as `''[...]''` and are removed. Text uses HTML entities such as `&hellip;` and `&ndash;`, which are decoded.
+- Year categories look like `2011_video_games`.
+
+Year order of preference: `year` override in games.yaml, then the section heading, then the year category.
 
 ### 4. Review: `tools/review.py`
 
@@ -150,7 +164,7 @@ Templates (`plugin/src/*.liquid`):
 
 ## Known unknowns
 
-1. Real Wikiquote pages have not been inspected from this workspace, because Wikiquote is blocked here. The fixtures follow the common patterns. The first real run will confirm them, and the review step catches what the parser gets wrong.
+1. The workspace cannot reach Wikiquote directly, so the fetcher's network call is first run on Joey's machine. The page formats were checked through a browser (see Extract) and the fixtures copy that markup, with invented text.
 2. The Serverless docs show top-level keys of the polled JSON appearing on `input`, but do not show the full object. The first save in the TRMNL editor confirms it.
 3. Which monospace fonts the TRMNL renderer has is not documented. If a generic `monospace` stack does not line up in the preview, load a monospace webfont with `@font-face`.
 
