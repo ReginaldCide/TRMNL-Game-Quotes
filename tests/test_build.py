@@ -1,0 +1,158 @@
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pytest
+import yaml
+
+from tools.build import (
+    ArtError,
+    approved_quotes,
+    build_dataset,
+    load_art,
+    option_lists,
+    update_settings,
+)
+
+ROOT = Path(__file__).resolve().parent.parent
+KEYS = {"id", "text", "speaker", "game", "game_id", "series", "series_id",
+        "year", "art", "source_url"}
+
+
+def cand(cid, game="Portal 2", series="Portal", speaker="Wheatley", year=2011,
+         art="robot", game_id=None, series_id=None):
+    flags = []
+    if not speaker:
+        flags.append("no_speaker")
+    if year is None:
+        flags.append("no_year")
+    return {
+        "id": cid, "text": f"Text {cid}.", "speaker": speaker, "game": game,
+        "game_id": game_id or game.lower().replace(" ", "_"),
+        "series": series,
+        "series_id": series_id or series.lower().replace(" ", "_"),
+        "year": year, "art": art, "source_url": "https://example.org/x",
+        "flags": flags,
+    }
+
+
+def quote(cid, **kw):
+    c = cand(cid, **kw)
+    del c["flags"]
+    return c
+
+
+def test_load_art_ok(tmp_path):
+    (tmp_path / "a.txt").write_text("/\\\n\\/\n")
+    (tmp_path / "b-c.txt").write_text("x")
+    assert load_art(tmp_path) == {"a": "/\\\n\\/", "b-c": "x"}
+
+
+def test_load_art_rejects_wide(tmp_path):
+    (tmp_path / "wide.txt").write_text("x" * 23 + "\n")
+    with pytest.raises(ArtError, match="wide"):
+        load_art(tmp_path)
+
+
+def test_load_art_rejects_tall(tmp_path):
+    (tmp_path / "tall.txt").write_text("x\n" * 11)
+    with pytest.raises(ArtError, match="tall"):
+        load_art(tmp_path)
+
+
+def test_load_art_rejects_non_ascii(tmp_path):
+    (tmp_path / "accent.txt").write_text("caf\u00e9\n")
+    with pytest.raises(ArtError, match="accent"):
+        load_art(tmp_path)
+
+
+def test_repo_art_is_valid():
+    art = load_art(ROOT / "art")
+    assert len(art) == 20
+    for name, text in art.items():
+        assert text.strip(), name
+
+
+def test_approved_applies_edits_and_skips_flagged():
+    candidates = {
+        "a": cand("a", speaker=None),
+        "b": cand("b"),
+        "c": cand("c"),
+        "d": cand("d", game="Alpha", series="Zed"),
+        "e": cand("e"),
+    }
+    decisions = {
+        "a": {"status": "approved", "edits": {"speaker": "GLaDOS"}},
+        "b": {"status": "rejected"},
+        "c": {"status": "approved", "edits": {"year": None}},
+        "d": {"status": "approved"},
+    }
+    out = approved_quotes(candidates, decisions)
+    assert [q["id"] for q in out] == ["a", "d"]
+    assert out[0]["speaker"] == "GLaDOS"
+    for q in out:
+        assert set(q) == KEYS
+
+
+def test_build_dataset_shape():
+    quotes = [quote("a", art="robot"), quote("b", art="robot")]
+    art = {"robot": "[o_o]", "unused": "zzz"}
+    now = datetime(2026, 12, 17, 12, 0, 0, tzinfo=timezone.utc)
+    data = build_dataset(quotes, art, now)
+    assert set(data) == {"version", "generated_at", "attribution", "art", "quotes"}
+    assert data["version"] == 1
+    assert data["generated_at"] == "2026-12-17T12:00:00Z"
+    assert data["attribution"] == "Quotes from Wikiquote, CC BY-SA 4.0"
+    assert data["art"] == {"robot": "[o_o]"}
+    assert data["quotes"] == quotes
+
+
+def test_build_dataset_missing_art_raises():
+    now = datetime(2026, 12, 17, 12, 0, 0, tzinfo=timezone.utc)
+    with pytest.raises(ArtError, match="nope"):
+        build_dataset([quote("a", art="nope")], {"robot": "x"}, now)
+
+
+def test_option_lists_sorted_unique_and_disambiguated():
+    quotes = [
+        quote("1", game="Zeta", series="B", game_id="zeta", series_id="b"),
+        quote("2", game="Zeta", series="B", game_id="zeta", series_id="b"),
+        quote("3", game="Alpha", series="A", game_id="alpha", series_id="a"),
+        quote("4", game="Doom", series="Doom", game_id="doom_1993", series_id="doom"),
+        quote("5", game="Doom", series="Doom Eternal", game_id="doom_2",
+              series_id="doom_eternal"),
+    ]
+    series, games = option_lists(quotes)
+    assert series == [{"A": "a"}, {"B": "b"}, {"Doom": "doom"},
+                      {"Doom Eternal": "doom_eternal"}]
+    assert games == [
+        {"Alpha": "alpha"},
+        {"Doom (Doom Eternal)": "doom_2"},
+        {"Doom (Doom)": "doom_1993"},
+        {"Zeta": "zeta"},
+    ]
+
+
+def test_update_settings_replaces_only_options(tmp_path):
+    src = ROOT / "plugin" / "src" / "settings.yml"
+    path = tmp_path / "settings.yml"
+    shutil.copy(src, path)
+    before = yaml.safe_load(path.read_text())
+    quotes = [quote("1", game="Alpha", series="A", game_id="alpha", series_id="a"),
+              quote("2", game="Beta", series="B", game_id="beta", series_id="b")]
+    update_settings(path, quotes)
+    after = yaml.safe_load(path.read_text())
+    series, games = option_lists(quotes)
+
+    def field(data, key):
+        return next(f for f in data["custom_fields"] if f["keyname"] == key)
+
+    assert field(after, "series")["options"] == series
+    assert field(after, "games")["options"] == games
+    assert field(after, "mode") == field(before, "mode")
+    assert field(after, "show_art") == field(before, "show_art")
+    assert {k: v for k, v in after.items() if k != "custom_fields"} == \
+           {k: v for k, v in before.items() if k != "custom_fields"}
+    assert after["no_screen_padding"] == "no"
+    assert after["dark_mode"] == "no"
+    assert "no_screen_padding: 'no'" in path.read_text()
