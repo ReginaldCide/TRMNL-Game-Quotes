@@ -100,10 +100,10 @@ def test_apply_edits_recomputes_flags_and_copies():
 
 def test_long_text_cannot_be_approved(tmp_path):
     cpath, dpath = setup(tmp_path, [cand("a")])
-    long_text = "x" * 181
+    long_text = "x" * 221
     n, out = drive(cpath, dpath, ["e", "", long_text, "", "a", "r"])
     saved = json.loads(dpath.read_text())
-    assert any("Text is over 180 characters" in str(line) for line in out)
+    assert any("Text is over 220 characters" in str(line) for line in out)
     assert saved["a"]["status"] == "rejected"
 
 

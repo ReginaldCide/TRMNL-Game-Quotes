@@ -6,9 +6,11 @@ Reads review/candidates.json, writes review/decisions.json after every decision.
 import json
 from pathlib import Path
 
+from tools.extract import MAX_LEN
+
 WARNING = "Needs a speaker and a year before approval"
-LENGTH_WARNING = "Text is over 180 characters"
-MAX_TEXT = 180
+MAX_TEXT = MAX_LEN
+LENGTH_WARNING = f"Text is over {MAX_TEXT} characters"
 
 
 def pending(candidates: dict, decisions: dict) -> list[dict]:

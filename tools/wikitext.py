@@ -7,6 +7,7 @@ _REF = re.compile(r"<ref[^>]*?(?:/>|>.*?</ref>)", re.DOTALL | re.IGNORECASE)
 _WP_TEMPLATE = re.compile(r"\{\{\s*w\s*\|([^{}|]*)(?:\|([^{}]*))?\}\}", re.IGNORECASE)
 _EXT_LINK = re.compile(r"\[https?://[^\s\]]*(?:\s+([^\]]*))?\]")
 _TEMPLATE = re.compile(r"\{\{[^{}]*\}\}")
+_PAGENAME = re.compile(r"\{\{\s*(?:FULL|BASE|SUB)?PAGENAME\s*\}\}")
 _PIPE_LINK = re.compile(r"\[\[[^\[\]|]*\|([^\[\]]*)\]\]")
 _PLAIN_LINK = re.compile(r"\[\[([^\[\]]*)\]\]")
 _STAGE_ITALIC = re.compile(r"''\[[^\[\]]*\]''")
@@ -19,9 +20,14 @@ _HEADING_YEAR = re.compile(r"\((\d{4})\)")
 _CATEGORY_YEAR = re.compile(r"^(\d{4})[_ ]video[_ ]games$", re.IGNORECASE)
 
 
-def clean(text: str) -> str:
-    """Strip wikitext markup from a quote, keeping its visible words."""
+def clean(text: str, page_title: str | None = None) -> str:
+    """Strip wikitext markup from a quote, keeping its visible words.
+
+    With page_title, {{PAGENAME}} becomes that title instead of vanishing.
+    """
     text = _REF.sub("", text)
+    if page_title:
+        text = _PAGENAME.sub(lambda _: page_title, text)
     text = _WP_TEMPLATE.sub(lambda m: m.group(2) or m.group(1), text)
     text = _EXT_LINK.sub(lambda m: m.group(1) or "", text)
     text = _TEMPLATE.sub("", text)

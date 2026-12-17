@@ -84,5 +84,5 @@ def test_games_yaml_valid():
         for key in ("page", "game", "series", "art"):
             assert entry.get(key), f"{entry} missing {key}"
         assert entry["art"] in art_keys
-    assert len(entries) >= 9
-    assert len({e["series"] for e in entries}) >= 7
+    assert len(entries) >= 14
+    assert len({e["series"] for e in entries}) >= 8

@@ -42,3 +42,9 @@ def test_wikipedia_template_keeps_visible_text():
 def test_external_link_keeps_label():
     assert clean("see [https://example.com the site] now") == "see the site now"
     assert clean("see [http://x] now") == "see now"
+
+
+def test_pagename_template_uses_title():
+    assert clean("About ''{{PAGENAME}}''", page_title="Metal Gear") == "About Metal Gear"
+    assert clean("About {{ PAGENAME }}", page_title="Fallout") == "About Fallout"
+    assert clean("About ''{{PAGENAME}}''") == "About"

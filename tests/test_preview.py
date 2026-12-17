@@ -59,3 +59,9 @@ def test_trmnlp_yml_matches_sample():
     cfg = yaml.safe_load(Path(".trmnlp.yml").read_text(encoding="utf-8"))
     assert cfg["variables"]["art_text"] == SAMPLE["art_text"]
     assert cfg["variables"]["quote"]["text"] == SAMPLE["quote"]["text"]
+
+
+def test_wrap_sets_framework_scope_classes():
+    # The TRMNL framework CSS only applies under .environment.trmnl.
+    from tools.preview import wrap
+    assert '<body class="environment trmnl">' in wrap("full", "<p>x</p>")

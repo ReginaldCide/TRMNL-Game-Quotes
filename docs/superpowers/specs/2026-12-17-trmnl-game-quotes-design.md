@@ -69,7 +69,7 @@ Turns cached wikitext into candidates in `review/candidates.json`. Rules:
 - A bullet or line starting with a bold name and a colon (`'''Name''': text`) is a quote by that name.
 - Dialogue exchanges (several speakers in one item), taglines and quotes with no clear speaker are dropped, or kept only with `speaker: null` so the review step flags them.
 - Wiki markup is stripped: links, bold, italics, templates, references.
-- Quotes longer than 180 characters are dropped (the limit is a setting).
+- Quotes longer than 220 characters are dropped (the limit is a setting).
 - Year comes from a `NNNN video games` category, then from the `year` override in `games.yaml`. If neither exists the candidate is flagged.
 - Each candidate gets a stable id (a hash of game and normalised text), so re-runs do not create duplicates.
 
@@ -192,6 +192,6 @@ plugin/serverless/pick.js
 ## Builder's calls (made during design, open to change)
 
 - Python 3.11 or later for the tools, run on Joey's PC or the NAS.
-- 180-character quote limit, 22 by 10 art limit, 60-minute refresh.
+- 220-character quote limit, 22 by 10 art limit, 60-minute refresh.
 - Single-speaker quotes only in v1.
 - The starter `games.yaml` holds about 15 well-known games for Joey to edit.
