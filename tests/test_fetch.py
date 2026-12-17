@@ -99,3 +99,27 @@ def test_merge_keeps_existing_and_adds_new():
     assert merged["b"]["text"] == "keep"
     assert merged["c"]["text"] == "added"
     assert existing["a"]["text"] == "old"
+
+
+def test_collect_warns_when_section_missing(tmp_path):
+    import json
+    import shutil
+    from pathlib import Path
+    from tools.wikitext import slug
+
+    fixtures = Path(__file__).parent / "fixtures"
+    shutil.copy(fixtures / "speaker_lines.json", tmp_path / f"{slug('Half-Life')}.json")
+
+    class Raises:
+        def get(self, *a, **k):
+            raise AssertionError("network used")
+
+    sources = [
+        {"page": "Half-Life", "game": "Game One", "series": "S", "section": "Game One (1998)", "art": "sword"},
+        {"page": "Half-Life", "game": "Nope", "series": "S", "section": "Nope (2000)", "art": "sword"},
+    ]
+    messages = []
+    found = fetch.collect(sources, Raises(), tmp_path, print_fn=messages.append, sleep=lambda s: None)
+    assert found
+    assert len(messages) == 1
+    assert 'Nope' in messages[0] and 'page "Half-Life"' in messages[0] and 'section "Nope (2000)"' in messages[0]

@@ -77,6 +77,10 @@ node --test "plugin/serverless/*.test.js"
 
 - Wikiquote formats vary from page to page, so review every candidate. Quotes
   missing a speaker or year cannot be approved until you edit them.
+- A game that produces no quotes usually means its `section` does not match
+  the heading on the Wikiquote page exactly. Open the page, copy the heading
+  text without formatting and update `sources/games.yaml`. The fetch step
+  prints a warning for each such game.
 - The select options for series and games change only after a rebuild and a
   re-paste of Form Fields into TRMNL.
 - If the art is misaligned, the fallback font is not monospaced. Add an

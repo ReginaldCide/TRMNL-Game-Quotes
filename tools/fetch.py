@@ -86,6 +86,26 @@ def _load_sources(path: Path) -> list:
     return data or []
 
 
+def collect(sources, session, cache_dir, refresh=False, print_fn=print, sleep=time.sleep) -> list:
+    """Fetch each source page once and extract candidates, warning on empty sources."""
+    pages = {}
+    out = []
+    for source in sources:
+        title = source["page"]
+        if title not in pages:
+            pages[title] = fetch_page(title, session, cache_dir, refresh=refresh, sleep=sleep)
+        found = extract(pages[title], source)
+        if not found:
+            section = source.get("section")
+            detail = f'page "{title}"' + (f', section "{section}"' if section else "")
+            print_fn(
+                f"Warning: no quotes found for {source['game']} ({detail}). "
+                "Check the section heading on Wikiquote."
+            )
+        out.extend(found)
+    return out
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Fetch Wikiquote pages and collect candidates.")
     parser.add_argument("--refresh", action="store_true", help="ignore the cache")
@@ -93,12 +113,8 @@ def main(argv=None) -> int:
 
     sources = _load_sources(SOURCES)
     session = requests.Session()
-    pages = {}
     try:
-        for source in sources:
-            title = source["page"]
-            if title not in pages:
-                pages[title] = fetch_page(title, session, CACHE_DIR, refresh=args.refresh)
+        new = collect(sources, session, CACHE_DIR, refresh=args.refresh)
     except FetchError as err:
         print(f"Error: {err}")
         return 1
@@ -107,9 +123,6 @@ def main(argv=None) -> int:
     if CANDIDATES.exists():
         existing = json.loads(CANDIDATES.read_text(encoding="utf-8"))
 
-    new = []
-    for source in sources:
-        new.extend(extract(pages[source["page"]], source))
     merged = merge_candidates(existing, new)
     added = len(merged) - len(existing)
 
