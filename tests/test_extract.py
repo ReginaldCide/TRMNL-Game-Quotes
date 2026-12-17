@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import json
 from pathlib import Path
 
@@ -41,6 +42,9 @@ def test_speaker_lines_section_filter():
     assert [(c["speaker"], c["text"]) for c in out] == [
         ("Alpha Person", "First invented line."),
         ("Alpha Person", "Second invented continuation line."),
+        # An exchange: its first line, then lines of five or more words.
+        ("Beta", "Invented question for the exchange?"),
+        ("Gamma", "Invented reply for the exchange."),
         ("Delta", "Fish & chips <3 invented."),
     ]
     assert all(c["year"] == 1998 for c in out)
@@ -107,9 +111,9 @@ def _page(wikitext):
     return {"title": "T", "revid": 1, "categories": [], "wikitext": wikitext}
 
 
-def test_colon_inside_bold_exchange_is_dropped():
+def test_colon_inside_bold_exchange_keeps_first_line():
     out = extract(_page("== Someone ==\n: '''A''': x\n: '''B:''' y\n"), src())
-    assert out == []
+    assert [(c["speaker"], c["text"]) for c in out] == [("A", "x")]
 
 
 def test_colon_inside_bold_single_speaker():
@@ -138,3 +142,127 @@ def test_character_heading_without_year_still_speaker():
 def test_nested_bullets_ignored():
     out = extract(_page("== Someone ==\n* Top line.\n** Nested note.\n"), src())
     assert [c["text"] for c in out] == ["Top line."]
+
+
+def _pairs(out):
+    return [(c["speaker"], c["text"]) for c in out]
+
+
+def test_line_template_separates_groups():
+    # Metal Gear Solid 4 / Peace Walker layout: groups split by {{line}}.
+    page = _page(
+        "== G (2008) ==\n"
+        ":'''Old Snake:''' An invented line about war.\n"
+        "\n{{line}}\n"
+        ":'''Otacon:''' Another invented line, said alone.\n"
+        "\n{{Line}}\n"
+        "* '''Snake:''' A third invented bullet line.\n"
+    )
+    out = extract(page, src(section="G (2008)"))
+    assert _pairs(out) == [
+        ("Old Snake", "An invented line about war."),
+        ("Otacon", "Another invented line, said alone."),
+        ("Snake", "A third invented bullet line."),
+    ]
+
+
+def test_dialogue_keeps_first_line_and_standalone_lines():
+    # Half-Life: Alyx layout: one exchange between two speakers.
+    page = _page(
+        "== G (2020) ==\n"
+        ": '''A''': ''[at the end]'' Impressive invented work, friend.\n"
+        ": '''B''': Who?\n"
+        ": '''A''': Perhaps what I am matters less than what I can offer.\n"
+        ": '''B''': Well, you asked.\n"
+        ":''[A stage direction that runs on]''\n"
+        "continued invented reply\n"
+    )
+    out = extract(page, src(section="G (2020)"))
+    assert _pairs(out) == [
+        ("A", "Impressive invented work, friend."),
+        ("A", "Perhaps what I am matters less than what I can offer."),
+    ]
+
+
+def test_dialogue_first_line_kept_even_if_short():
+    out = extract(_page("== Someone ==\n: '''A''': Go now.\n: '''B''': Fine, I will go.\n"), src())
+    assert _pairs(out)[0] == ("A", "Go now.")
+
+
+def test_dialogue_first_usable_line_when_opener_too_long():
+    # Metal Gear Solid 4 layout: a long speech, then a short famous reply.
+    page = _page(
+        "== G (2008) ==\n"
+        f":'''Liquid:''' {'word ' * 60}\n"
+        ":'''Revolver Ocelot:''' You're pretty good...\n"
+        ":'''Liquid:''' Ok.\n"
+    )
+    out = extract(page, src(section="G (2008)"))
+    assert _pairs(out) == [("Revolver Ocelot", "You're pretty good...")]
+
+
+def test_bullet_speaker_colon_inside_bold():
+    # Metal Gear Solid 2 layout.
+    page = _page(
+        "== G (2001) ==\n"
+        "* '''Revolver Ocelot:''' Gift of the invented tongue.\n"
+        "* '''Solid Snake''': A second invented line.\n"
+    )
+    out = extract(page, src(section="G (2001)"))
+    assert _pairs(out) == [
+        ("Revolver Ocelot", "Gift of the invented tongue."),
+        ("Solid Snake", "A second invented line."),
+    ]
+
+
+def test_nested_bold_attribution_sets_speaker():
+    # Fallout 3 / New Vegas layout: quote, then "** '''Speaker'''" below it.
+    page = _page(
+        "== G (2008) ==\n"
+        "{{Main|G}}\n"
+        "* An invented quote about water.\n"
+        "** '''James'''\n"
+        "\n"
+        "* Another invented quote.\n"
+        "** '''Benny''' ''[Before shooting]''\n"
+        "* A quote with no attribution.\n"
+        "** Some critic, ''A Magazine'', 2009\n"
+    )
+    out = extract(page, src(section="G (2008)"))
+    assert _pairs(out) == [
+        ("James", "An invented quote about water."),
+        ("Benny", "Another invented quote."),
+        (None, "A quote with no attribution."),
+    ]
+    assert out[0]["flags"] == [] and "no_speaker" in out[2]["flags"]
+
+
+def test_nested_bold_attribution_does_not_override_named_bullet():
+    page = _page("== Someone ==\n* '''A''': An invented line.\n** '''B'''\n")
+    assert _pairs(extract(page, src())) == [("A", "An invented line.")]
+
+
+def test_default_max_len_allows_220():
+    out = extract(_page(f"== Someone ==\n* {'y' * 220}\n"), src())
+    assert len(out) == 1 and len(out[0]["text"]) == 220
+    out = extract(_page(f"== Someone ==\n* {'y' * 221}\n"), src())
+    assert out == []
+
+
+def test_ids_unchanged_for_existing_layouts():
+    # ids are sha1(game_id|normalised text)[:10]; pin one so they never drift.
+    out = extract(_page("== Someone ==\n* '''Other''': An invented line.\n"), src())
+    expected = hashlib.sha1(b"test_game|aninventedline").hexdigest()[:10]
+    assert out[0]["id"] == expected
+
+
+def test_pagename_heading_uses_page_title():
+    page = {**_page("== About ''{{PAGENAME}}'' ==\n* An invented remark.\n"), "title": "Metal Gear"}
+    assert [h for h, _ in split_sections(page["wikitext"], page["title"])] == ["", "About Metal Gear"]
+    out = extract(page, src(section="About Metal Gear"))
+    assert [c["text"] for c in out] == ["An invented remark."]
+
+
+def test_linked_heading_keeps_name():
+    sections = split_sections("== About ''[[w:Metal Gear|Metal Gear]]'' ==\nx\n")
+    assert sections[1][0] == "About Metal Gear"
