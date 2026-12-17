@@ -29,6 +29,7 @@ custom_fields:
     than one.
   options:
   - BioShock: bioshock
+  - Fallout: fallout
   - Half-Life: half_life
   - Mass Effect: mass_effect
   - Portal: portal
@@ -41,6 +42,8 @@ custom_fields:
     than one.
   options:
   - BioShock: bioshock
+  - Fallout 2: fallout_2
+  - Fallout 4: fallout_4
   - Half-Life: half_life
   - Half-Life 2: half_life_2
   - Mass Effect: mass_effect
