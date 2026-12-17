@@ -1,0 +1,86 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { run, toList, toBool, filterQuotes } = require("./pick.js");
+
+function q(id, game_id, series_id) {
+  return { id, text: "t" + id, speaker: "S", game: game_id, game_id, series: series_id, series_id, year: 2000, art: "flask", source_url: "u" };
+}
+
+function fixture(settings) {
+  return {
+    attribution: "Quotes from Wikiquote, CC BY-SA 4.0",
+    art: { flask: "ART" },
+    quotes: [q("1", "g1", "a"), q("2", "g2", "a"), q("3", "g3", "b")],
+    trmnl: { plugin_settings: { custom_fields_values: settings } },
+  };
+}
+
+test("random mode picks from all", () => {
+  const r = run(fixture({ mode: "random" }), () => 0.99);
+  assert.equal(r.quote.id, "3");
+  assert.equal(r.fallback, false);
+  assert.equal(r.art, "ART");
+});
+
+test("series mode filters by series_id", () => {
+  for (const v of [0, 0.99]) {
+    const r = run(fixture({ mode: "series", series: ["a"] }), () => v);
+    assert.equal(r.quote.series_id, "a");
+    assert.equal(r.fallback, false);
+  }
+});
+
+test("games mode filters by game_id", () => {
+  const r = run(fixture({ mode: "games", games: ["g2"] }), () => 0.99);
+  assert.equal(r.quote.id, "2");
+});
+
+test("comma string multi-select works", () => {
+  const r = run(fixture({ mode: "series", series: "a, b" }), () => 0.99);
+  assert.equal(r.quote.id, "3");
+  assert.equal(r.fallback, false);
+  assert.deepEqual(toList("a, b,,"), ["a", "b"]);
+  assert.deepEqual(toList(["x"]), ["x"]);
+  assert.deepEqual(toList(5), []);
+});
+
+test("show_art string false hides art", () => {
+  const r = run(fixture({ mode: "random", show_art: "false" }));
+  assert.equal(r.art, null);
+  assert.equal(toBool(false, true), false);
+  assert.equal(toBool("true", false), true);
+  assert.equal(toBool(undefined, true), true);
+});
+
+test("unknown ids fall back to all", () => {
+  const r = run(fixture({ mode: "series", series: ["gone"] }));
+  assert.ok(r.quote);
+  assert.equal(r.fallback, true);
+});
+
+test("empty selection falls back", () => {
+  const r = run(fixture({ mode: "series" }));
+  assert.ok(r.quote);
+  assert.equal(r.fallback, true);
+  const f = filterQuotes(fixture({}).quotes, { mode: "games", games: [] });
+  assert.equal(f.pool.length, 3);
+  assert.equal(f.fallback, true);
+});
+
+test("missing settings defaults to random with art", () => {
+  const r = run({ quotes: [q("1", "g1", "a")], art: { flask: "ART" } });
+  assert.equal(r.quote.id, "1");
+  assert.equal(r.art, "ART");
+  assert.equal(r.fallback, false);
+  assert.equal(r.attribution, "Quotes from Wikiquote, CC BY-SA 4.0");
+});
+
+test("no quotes returns error object", () => {
+  for (const input of [{}, { quotes: [] }]) {
+    const r = run(input);
+    assert.equal(r.quote, null);
+    assert.equal(r.art, null);
+    assert.equal(r.fallback, false);
+    assert.equal(r.error, "No quotes available");
+  }
+});
