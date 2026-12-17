@@ -104,6 +104,9 @@ checks.
 
 ## Known pitfalls
 
+- TRMNL rejects the whole Form Fields list if any entry, `author_bio`
+  included, lacks `keyname`, `field_type` or `name`. The build checks this and
+  stops with an error naming the entry.
 - Wikiquote formats vary from page to page, so review every candidate. Quotes
   missing a speaker or year cannot be approved until you edit them.
 - A game that produces no quotes usually means its `section` does not match

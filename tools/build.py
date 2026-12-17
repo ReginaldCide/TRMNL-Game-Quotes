@@ -21,6 +21,27 @@ class ArtError(Exception):
     pass
 
 
+class FormFieldError(Exception):
+    pass
+
+
+# TRMNL rejects Form Fields unless every entry, author_bio included, has these.
+MANDATORY_FIELD_KEYS = ("keyname", "field_type", "name")
+
+
+def check_form_fields(fields: list[dict]) -> None:
+    """Raise FormFieldError if any form field lacks a mandatory key."""
+    problems = []
+    for index, field in enumerate(fields or [], start=1):
+        missing = [key for key in MANDATORY_FIELD_KEYS if not field.get(key)]
+        if missing:
+            label = field.get("keyname") or "no keyname"
+            problems.append(f"field {index} ({label}) is missing {', '.join(missing)}")
+    if problems:
+        raise FormFieldError(
+            "plugin/src/settings.yml custom_fields: " + "; ".join(problems))
+
+
 def load_art(art_dir: Path) -> dict[str, str]:
     """Read art/*.txt keyed by file stem, validating size and ASCII."""
     art = {}
@@ -144,6 +165,7 @@ def update_settings(settings_path: Path, quotes: list[dict]) -> None:
     """
     settings_path = Path(settings_path)
     data = yaml.safe_load(settings_path.read_text(encoding="utf-8"))
+    check_form_fields(data["custom_fields"])
     series_opts, game_opts = option_lists(quotes)
     for field in data["custom_fields"]:
         if field.get("keyname") == "series":
@@ -174,7 +196,10 @@ def main() -> int:
             skipped=skipped)
         unknown = mark_random(quotes, random_pools(sources))
         dataset = build_dataset(quotes, art, datetime.now(timezone.utc))
-    except ArtError as exc:
+        settings = yaml.safe_load(
+            Path("plugin/src/settings.yml").read_text(encoding="utf-8"))
+        check_form_fields(settings["custom_fields"])
+    except (ArtError, FormFieldError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
     out = Path("dist/quotes.json")

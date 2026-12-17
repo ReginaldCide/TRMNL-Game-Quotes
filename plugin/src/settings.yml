@@ -7,6 +7,7 @@ no_screen_padding: 'no'
 dark_mode: 'no'
 custom_fields:
 - keyname: author_bio
+  name: About this plugin
   field_type: author_bio
   description: Shows one quote from a video game, with the speaker, the game, its
     year of release and a small piece of ASCII art. Choose all games, a series or

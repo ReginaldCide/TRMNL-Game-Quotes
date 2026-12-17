@@ -205,3 +205,30 @@ def test_repo_form_fields_match_settings():
     src = ROOT / "plugin" / "src"
     fields = yaml.safe_load((src / "form_fields.yml").read_text(encoding="utf-8"))
     assert fields == yaml.safe_load((src / "settings.yml").read_text(encoding="utf-8"))["custom_fields"]
+
+
+def test_check_form_fields_rejects_missing_mandatory_keys():
+    from tools.build import FormFieldError, check_form_fields
+    check_form_fields([{"keyname": "a", "field_type": "boolean", "name": "A"}])
+    with pytest.raises(FormFieldError, match=r"author_bio.*name"):
+        check_form_fields([{"keyname": "author_bio", "field_type": "author_bio"}])
+    with pytest.raises(FormFieldError, match=r"field 2.*keyname"):
+        check_form_fields([{"keyname": "a", "field_type": "boolean", "name": "A"},
+                           {"field_type": "boolean", "name": "B"}])
+
+
+def test_update_settings_refuses_invalid_form_fields(tmp_path):
+    path = tmp_path / "settings.yml"
+    path.write_text("custom_fields:\n- keyname: author_bio\n  field_type: author_bio\n",
+                    encoding="utf-8")
+    from tools.build import FormFieldError
+    with pytest.raises(FormFieldError):
+        update_settings(path, [quote("1")])
+    assert not (tmp_path / "form_fields.yml").exists()
+
+
+def test_repo_form_fields_have_mandatory_keys():
+    from tools.build import check_form_fields
+    src = ROOT / "plugin" / "src"
+    check_form_fields(yaml.safe_load((src / "settings.yml").read_text(encoding="utf-8"))["custom_fields"])
+    check_form_fields(yaml.safe_load((src / "form_fields.yml").read_text(encoding="utf-8")))
