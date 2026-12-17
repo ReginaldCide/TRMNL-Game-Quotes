@@ -11,8 +11,8 @@ SKIP_HEADINGS = {
 
 _HEADING = re.compile(r"^==([^=].*?)==[ \t]*$", re.MULTILINE)
 _HR = re.compile(r"<hr[^>]*>", re.IGNORECASE)
-_SPEAKER_LINE = re.compile(r"^:\s*'''(.+?)'''\s*:\s*(.*)$")
-_CONTINUATION = re.compile(r"^:\s*(.*)$")
+_SPEAKER_LINE = re.compile(r"^:\s*'''(.+?)(?::\s*'''|'''\s*:)\s*(.*)$")
+_CONTINUATION = re.compile(r"^:(?!\s*''')\s*(.*)$")
 _BULLET = re.compile(r"^\*\s*(.*)$")
 _BULLET_SPEAKER = re.compile(r"^'''(.+?)'''\s*:\s*(.*)$")
 
@@ -34,7 +34,7 @@ def _norm(text: str) -> str:
     return "".join(ch for ch in text.lower() if ch.isalnum())
 
 
-def _candidates(body: str, heading: str, section_mode: bool):
+def _candidates(body: str, heading: str, unnamed_speaker):
     """Yield (speaker, raw_text) pairs from one section body."""
     lines = [
         line for line in body.splitlines()
@@ -46,7 +46,7 @@ def _candidates(body: str, heading: str, section_mode: bool):
         speakers = set()
         for line in group.splitlines():
             line = line.strip()
-            if not line or line.startswith("::"):
+            if not line or line.startswith(("::", "**")):
                 continue
             bullet = _BULLET.match(line)
             if bullet:
@@ -55,7 +55,7 @@ def _candidates(body: str, heading: str, section_mode: bool):
                 if named:
                     found.append((clean(named.group(1)), named.group(2)))
                 else:
-                    found.append((None if section_mode else heading, text))
+                    found.append((unnamed_speaker, text))
                 continue
             spoken = _SPEAKER_LINE.match(line)
             if spoken:
@@ -87,7 +87,10 @@ def extract(page: dict, source: dict, max_len: int = 180) -> list[dict]:
             year = page_year
         if source.get("year") is not None:
             year = source["year"]
-        for speaker, raw in _candidates(body, heading, section_mode):
+        # Unnamed bullets take a character heading as speaker. Under a section
+        # or a year-bearing game heading they have no known speaker.
+        unnamed = None if (section_mode or heading_year(heading) is not None) else heading
+        for speaker, raw in _candidates(body, heading, unnamed):
             text = clean(raw)
             if not text or len(text) > max_len:
                 continue

@@ -123,3 +123,28 @@ def test_collect_warns_when_section_missing(tmp_path):
     assert found
     assert len(messages) == 1
     assert 'Nope' in messages[0] and 'page "Half-Life"' in messages[0] and 'section "Nope (2000)"' in messages[0]
+
+
+def test_collect_warns_for_series_page_without_section(tmp_path):
+    import json
+    from tools.wikitext import slug
+
+    page = {"title": "Mass Effect", "revid": 1, "categories": [],
+            "wikitext": "== Mass Effect 2 (2010) ==\n* An invented bullet line.\n"}
+    (tmp_path / f"{slug('Mass Effect')}.json").write_text(json.dumps(page), encoding="utf-8")
+
+    class Raises:
+        def get(self, *a, **k):
+            raise AssertionError("network used")
+
+    sources = [
+        {"page": "Mass Effect", "game": "Mass Effect 2", "series": "Mass Effect", "art": "x"},
+        {"page": "Mass Effect", "game": "Mass Effect 3", "series": "Mass Effect", "art": "x"},
+    ]
+    messages = []
+    fetch.collect(sources, Raises(), tmp_path, print_fn=messages.append, sleep=lambda s: None)
+    warnings = [m for m in messages if "looks like a series page" in m]
+    assert len(warnings) == 1
+    assert warnings[0] == (
+        'Warning: Mass Effect looks like a series page. Set "section" for '
+        'Mass Effect 2 in sources/games.yaml.')

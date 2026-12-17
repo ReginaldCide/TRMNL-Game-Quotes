@@ -156,3 +156,18 @@ def test_update_settings_replaces_only_options(tmp_path):
     assert after["no_screen_padding"] == "no"
     assert after["dark_mode"] == "no"
     assert "no_screen_padding: 'no'" in path.read_text()
+
+
+def test_approved_skips_games_not_in_allowed_ids():
+    candidates = {"a": cand("a"), "b": cand("b", game="Gone Game")}
+    decisions = {"a": {"status": "approved"}, "b": {"status": "approved"}}
+    out = approved_quotes(candidates, decisions, allowed_game_ids={"portal_2"})
+    assert [q["id"] for q in out] == ["a"]
+    assert {q["id"] for q in approved_quotes(candidates, decisions)} == {"a", "b"}
+
+
+def test_allowed_game_ids_from_sources(tmp_path):
+    from tools.build import allowed_game_ids
+    path = tmp_path / "games.yaml"
+    path.write_text("- {page: P, game: Half-Life 2, series: S, art: x}\n", encoding="utf-8")
+    assert allowed_game_ids(path) == {"half_life_2"}

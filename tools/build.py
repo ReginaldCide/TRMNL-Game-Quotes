@@ -8,6 +8,7 @@ from pathlib import Path
 import yaml
 
 from tools.review import apply_edits
+from tools.wikitext import slug
 
 MAX_COLS = 22
 MAX_ROWS = 10
@@ -37,14 +38,32 @@ def load_art(art_dir: Path) -> dict[str, str]:
     return art
 
 
-def approved_quotes(candidates: dict, decisions: dict) -> list[dict]:
-    """Approved candidates with edits applied; still-flagged ones are skipped."""
+def allowed_game_ids(sources_path: Path) -> set[str]:
+    """Game ids (slug of each entry's game) listed in sources/games.yaml."""
+    data = yaml.safe_load(Path(sources_path).read_text(encoding="utf-8"))
+    if isinstance(data, dict):
+        data = data.get("games", [])
+    return {slug(entry["game"]) for entry in data or []}
+
+
+def approved_quotes(candidates: dict, decisions: dict,
+                    allowed_game_ids: set[str] | None = None,
+                    skipped: list | None = None) -> list[dict]:
+    """Approved candidates with edits applied; still-flagged ones are skipped.
+
+    With allowed_game_ids, quotes for other games are skipped and their ids
+    appended to the skipped list, if one is given.
+    """
     out = []
     for cid, decision in decisions.items():
         if decision.get("status") != "approved" or cid not in candidates:
             continue
         merged = apply_edits(candidates[cid], decision)
         if merged["flags"]:
+            continue
+        if allowed_game_ids is not None and merged["game_id"] not in allowed_game_ids:
+            if skipped is not None:
+                skipped.append(cid)
             continue
         out.append({key: merged[key] for key in QUOTE_KEYS})
     return sorted(out, key=lambda q: (q["series"], q["game"], q["id"]))
@@ -106,7 +125,11 @@ def main() -> int:
         candidates = _load_json(Path("review/candidates.json"))
         decisions = _load_json(Path("review/decisions.json"))
         art = load_art(Path("art"))
-        quotes = approved_quotes(candidates, decisions)
+        skipped: list = []
+        quotes = approved_quotes(
+            candidates, decisions,
+            allowed_game_ids=allowed_game_ids(Path("sources/games.yaml")),
+            skipped=skipped)
         dataset = build_dataset(quotes, art, datetime.now(timezone.utc))
     except ArtError as exc:
         print(f"Error: {exc}", file=sys.stderr)
@@ -117,6 +140,9 @@ def main() -> int:
                    encoding="utf-8")
     update_settings(Path("plugin/src/settings.yml"), quotes)
     series_opts, game_opts = option_lists(quotes)
+    if skipped:
+        print(f"{len(skipped)} approved quotes skipped: their game is no longer "
+              "in sources/games.yaml")
     print(f"{len(quotes)} quotes, {len(series_opts)} series, "
           f"{len(game_opts)} games, {len(dataset['art'])} art motifs")
     return 0

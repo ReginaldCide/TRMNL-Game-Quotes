@@ -101,3 +101,40 @@ def test_ids_and_slugs():
         assert c["art"] == source["art"]
         assert c["game"] == "Half-Life 2" and c["series"] == "Half-Life"
         assert len(c["id"]) == 10
+
+
+def _page(wikitext):
+    return {"title": "T", "revid": 1, "categories": [], "wikitext": wikitext}
+
+
+def test_colon_inside_bold_exchange_is_dropped():
+    out = extract(_page("== Someone ==\n: '''A''': x\n: '''B:''' y\n"), src())
+    assert out == []
+
+
+def test_colon_inside_bold_single_speaker():
+    out = extract(_page("== Someone ==\n: '''B:''' y\n"), src())
+    assert [(c["speaker"], c["text"]) for c in out] == [("B", "y")]
+
+
+def test_bold_line_is_never_a_continuation():
+    out = extract(_page("== Someone ==\n: '''A''': x\n: '''broken line without colon\n"), src())
+    assert [(c["speaker"], c["text"]) for c in out] == [("A", "x")]
+
+
+def test_series_page_unnamed_bullets_have_no_speaker():
+    page = _page("== Mass Effect 2 (2010) ==\n* An invented bullet line.\n")
+    out = extract(page, src())
+    assert len(out) == 1
+    assert out[0]["speaker"] is None and "no_speaker" in out[0]["flags"]
+    assert out[0]["year"] == 2010
+
+
+def test_character_heading_without_year_still_speaker():
+    out = extract(_page("== Someone ==\n* An invented bullet line.\n"), src())
+    assert out[0]["speaker"] == "Someone"
+
+
+def test_nested_bullets_ignored():
+    out = extract(_page("== Someone ==\n* Top line.\n** Nested note.\n"), src())
+    assert [c["text"] for c in out] == ["Top line."]

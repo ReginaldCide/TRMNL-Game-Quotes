@@ -32,3 +32,13 @@ def test_category_year():
     assert category_year(["Xbox_360_video_games", "2011_video_games"]) == 2011
     assert category_year(["2008_video_games", "2011_video_games"]) == 2008
     assert category_year(["Portal_(series)"]) is None
+
+
+def test_wikipedia_template_keeps_visible_text():
+    assert clean("Welcome to {{w|City 17}}. Safer.") == "Welcome to City 17. Safer."
+    assert clean("{{w|Gordon Freeman|Gordon}} ran") == "Gordon ran"
+
+
+def test_external_link_keeps_label():
+    assert clean("see [https://example.com the site] now") == "see the site now"
+    assert clean("see [http://x] now") == "see now"

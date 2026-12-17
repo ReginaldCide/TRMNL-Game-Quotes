@@ -4,6 +4,8 @@ import html
 import re
 
 _REF = re.compile(r"<ref[^>]*?(?:/>|>.*?</ref>)", re.DOTALL | re.IGNORECASE)
+_WP_TEMPLATE = re.compile(r"\{\{\s*w\s*\|([^{}|]*)(?:\|([^{}]*))?\}\}", re.IGNORECASE)
+_EXT_LINK = re.compile(r"\[https?://[^\s\]]*(?:\s+([^\]]*))?\]")
 _TEMPLATE = re.compile(r"\{\{[^{}]*\}\}")
 _PIPE_LINK = re.compile(r"\[\[[^\[\]|]*\|([^\[\]]*)\]\]")
 _PLAIN_LINK = re.compile(r"\[\[([^\[\]]*)\]\]")
@@ -20,6 +22,8 @@ _CATEGORY_YEAR = re.compile(r"^(\d{4})[_ ]video[_ ]games$", re.IGNORECASE)
 def clean(text: str) -> str:
     """Strip wikitext markup from a quote, keeping its visible words."""
     text = _REF.sub("", text)
+    text = _WP_TEMPLATE.sub(lambda m: m.group(2) or m.group(1), text)
+    text = _EXT_LINK.sub(lambda m: m.group(1) or "", text)
     text = _TEMPLATE.sub("", text)
     # Links first, so [[Xen]] is not mistaken for a bare [...] stage direction.
     text = _PIPE_LINK.sub(r"\1", text)

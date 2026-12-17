@@ -96,3 +96,18 @@ def test_apply_edits_recomputes_flags_and_copies():
     assert out["speaker"] == "X" and out["year"] == 2000 and out["flags"] == []
     assert c["speaker"] is None and c["flags"] == ["no_speaker", "no_year"]
     assert apply_edits(c, {"status": "approved", "edits": {}})["flags"] == ["no_speaker", "no_year"]
+
+
+def test_long_text_cannot_be_approved(tmp_path):
+    cpath, dpath = setup(tmp_path, [cand("a")])
+    long_text = "x" * 181
+    n, out = drive(cpath, dpath, ["e", "", long_text, "", "a", "r"])
+    saved = json.loads(dpath.read_text())
+    assert any("Text is over 180 characters" in str(line) for line in out)
+    assert saved["a"]["status"] == "rejected"
+
+
+def test_shortened_text_can_be_approved(tmp_path):
+    cpath, dpath = setup(tmp_path, [cand("a", text="y" * 200)])
+    n, out = drive(cpath, dpath, ["e", "", "short", "", "a"])
+    assert json.loads(dpath.read_text())["a"]["status"] == "approved"

@@ -6,11 +6,11 @@ dependencies = [
     "requests",
     "PyYAML",
     "python-liquid",
-    "playwright",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest"]
+preview = ["playwright"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -9,8 +9,8 @@ from pathlib import Path
 import requests
 import yaml
 
-from tools.extract import extract
-from tools.wikitext import slug
+from tools.extract import extract, split_sections
+from tools.wikitext import heading_year, slug
 
 API_URL = "https://en.wikiquote.org/w/api.php"
 
@@ -86,14 +86,29 @@ def _load_sources(path: Path) -> list:
     return data or []
 
 
+def _has_year_headings(page: dict) -> bool:
+    return any(
+        heading_year(heading) is not None
+        for heading, _ in split_sections(page["wikitext"])
+    )
+
+
 def collect(sources, session, cache_dir, refresh=False, print_fn=print, sleep=time.sleep) -> list:
     """Fetch each source page once and extract candidates, warning on empty sources."""
     pages = {}
+    warned = set()
     out = []
     for source in sources:
         title = source["page"]
         if title not in pages:
             pages[title] = fetch_page(title, session, cache_dir, refresh=refresh, sleep=sleep)
+        if (title not in warned and not source.get("section")
+                and _has_year_headings(pages[title])):
+            warned.add(title)
+            print_fn(
+                f'Warning: {title} looks like a series page. Set "section" for '
+                f"{source['game']} in sources/games.yaml."
+            )
         found = extract(pages[title], source)
         if not found:
             section = source.get("section")

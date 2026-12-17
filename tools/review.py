@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 
 WARNING = "Needs a speaker and a year before approval"
+LENGTH_WARNING = "Text is over 180 characters"
+MAX_TEXT = 180
 
 
 def pending(candidates: dict, decisions: dict) -> list[dict]:
@@ -105,8 +107,12 @@ def run(candidates_path: Path, decisions_path: Path, input_fn=input, print_fn=pr
                 _show(apply_edits(candidate, {"edits": edits}), print_fn)
                 continue
             if answer == "a":
-                if apply_edits(candidate, {"edits": edits})["flags"]:
+                merged = apply_edits(candidate, {"edits": edits})
+                if merged["flags"]:
                     print_fn(WARNING)
+                    continue
+                if len(merged["text"]) > MAX_TEXT:
+                    print_fn(LENGTH_WARNING)
                     continue
                 status = "approved"
             elif answer == "r":
