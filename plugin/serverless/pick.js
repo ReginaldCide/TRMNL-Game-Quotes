@@ -45,7 +45,7 @@ function run(input, rand) {
   var attribution = data.attribution || DEFAULT_ATTRIBUTION;
   var quotes = data.quotes;
   if (!Array.isArray(quotes) || quotes.length === 0) {
-    return { quote: null, art: null, attribution: attribution, fallback: false, error: "No quotes available" };
+    return { quote: null, art_text: null, attribution: attribution, fallback: false, error: "No quotes available" };
   }
   var settings =
     (data.trmnl && data.trmnl.plugin_settings && data.trmnl.plugin_settings.custom_fields_values) || {};
@@ -56,7 +56,7 @@ function run(input, rand) {
   if (showArt && data.art && quote.art && typeof data.art[quote.art] === "string") {
     art = data.art[quote.art];
   }
-  return { quote: quote, art: art, attribution: attribution, fallback: picked.fallback };
+  return { quote: quote, art_text: art, attribution: attribution, fallback: picked.fallback };
 }
 
 if (typeof module !== "undefined") { module.exports = { run, toList, toBool, filterQuotes }; }

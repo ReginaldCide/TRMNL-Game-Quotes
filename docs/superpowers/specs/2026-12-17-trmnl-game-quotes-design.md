@@ -141,7 +141,7 @@ Serverless (Node 20, `plugin/serverless/pick.js`, pasted into the Serverless tab
 
 - Reads `input.quotes`, `input.art` and the form values from `input.trmnl.plugin_settings.custom_fields_values`.
 - Filters by mode. If the filter matches nothing (for example "chosen series" with none ticked), it picks from all quotes and sets `fallback: true`.
-- Picks one quote at random and returns `{ quote, art, attribution, fallback }`. Because the pick changes every run, the rendered screen changes on every refresh even though the JSON file does not.
+- Picks one quote at random and returns `{ quote, art_text, attribution, fallback }`. The art key is `art_text`, not `art`, so it cannot clash with the polled top-level `art` dictionary if TRMNL merges Serverless output into the polled data. Because the pick changes every run, the rendered screen changes on every refresh even though the JSON file does not.
 
 Templates (`plugin/src/*.liquid`):
 

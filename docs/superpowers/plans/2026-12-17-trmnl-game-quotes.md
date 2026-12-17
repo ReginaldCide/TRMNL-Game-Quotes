@@ -295,11 +295,11 @@ Initial `plugin/src/settings.yml` (hand-written, then maintained by `update_sett
   - `missing settings defaults to random with art`.
   - `no quotes returns error object`.
 
-- [ ] **Step 2: Run** `node --test plugin/serverless/`. Expected: FAIL, cannot find module.
+- [ ] **Step 2: Run** `node --test plugin/serverless/pick.test.js`. Expected: FAIL, cannot find module.
 
 - [ ] **Step 3: Implement `plugin/serverless/pick.js`.** No dependencies and no `async`; plain ES2020.
 
-- [ ] **Step 4: Run** `node --test plugin/serverless/`. Expected: 9 passed.
+- [ ] **Step 4: Run** `node --test plugin/serverless/pick.test.js`. Expected: 9 passed.
 
 - [ ] **Step 5: Commit** `git add plugin/serverless && git commit -m "Add serverless quote picker"`
 
@@ -357,7 +357,7 @@ Template rules:
 
 - [ ] **Step 2: Write the end-to-end test `test_pipeline(tmp_path)`:** copy both Task 2 fixtures into `tmp_path/cache` under their `slug(title)` names; call `fetch_page` for each with a session whose `get` raises (proving the cache is used); `extract` and `merge_candidates`; write candidates and run `review.run` with scripted input that answers `a` for unflagged and `r` for flagged candidates; build with `approved_quotes`, `load_art(Path("art"))` and `build_dataset`; write the dataset to `tmp_path/quotes.json`; then `subprocess.run(["node", "-e", "const {run}=require('./plugin/serverless/pick.js');const d=require(process.argv[1]);d.trmnl={plugin_settings:{custom_fields_values:{}}};console.log(JSON.stringify(run(d)))", str(tmp_path / "quotes.json")])` and assert the printed result has a quote with `speaker`, `game` and `year`. Also assert `test_games_yaml_valid`: every entry has `page`, `game`, `series`, `art`, and every `art` key exists in `art/`.
 
-- [ ] **Step 3: Run** `python3 -m pytest -q && node --test plugin/serverless/`. Expected: all pass.
+- [ ] **Step 3: Run** `python3 -m pytest -q && node --test plugin/serverless/pick.test.js`. Expected: all pass.
 
 - [ ] **Step 4: Write `README.md`** as a runbook: purpose; one-off setup (Python venv, `pip install -e .`, `export WIKIQUOTE_CONTACT=...`); the cycle `python3 -m tools.fetch`, `python3 -m tools.review`, `python3 -m tools.build`, commit and push `dist/quotes.json`; creating the private plugin in TRMNL (Polling strategy, polling URL, paste `settings.yml` custom fields into Form Fields, paste each template into its Markup tab, paste `pick.js` into the Serverless tab with Node, Save, Force Refresh); verification (TRMNL preview shows a quote, the art lines up, changing Mode changes the pool); known pitfalls (Wikiquote formats vary so review everything; select options change only after a rebuild and re-paste of Form Fields; monospace fallback via `@font-face` if alignment is off); rollback (revert the commit of `dist/quotes.json`, TRMNL picks it up at the next refresh).
 

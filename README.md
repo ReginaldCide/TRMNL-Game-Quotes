@@ -12,10 +12,13 @@ picks one quote.
 
 ## One-off setup
 
+Prerequisites: Python 3.11 or later, git, and Node 20 or later (only to run the
+plugin tests). All commands in this file run from the repository root.
+
 ```
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e '.[dev]'
+pip install -e '.[dev,preview]'
 python3 -m playwright install chromium   # optional, only for local previews
 export WIKIQUOTE_CONTACT="you@example.com"
 ```
@@ -49,21 +52,35 @@ The tests run with:
 
 ```
 python3 -m pytest -q
-node --test "plugin/serverless/*.test.js"
+node --test plugin/serverless/pick.test.js
 ```
+
+`python3 -m tools.preview` is an optional local check. It renders the four
+templates from `plugin/preview/sample.json` into `preview-out/` (and takes
+screenshots if Playwright and a browser are installed).
 
 ## Creating the private plugin in TRMNL
 
+Before you start, build and push the data: run the update cycle above so that
+`dist/quotes.json` exists on GitHub, and replace `GITHUB_USER` in
+`plugin/src/settings.yml`. Otherwise the polling URL returns 404.
+
 1. In TRMNL, go to Plugins, then Private Plugin, and create a new one.
-2. Set the strategy to Polling.
+2. Set the strategy to Polling and the refresh interval to 60 minutes.
 3. Set the polling URL to the raw GitHub address of `dist/quotes.json`, as in
    `plugin/src/settings.yml`.
-4. Paste the custom fields from `plugin/src/settings.yml` into Form Fields.
+4. Paste only the list under `custom_fields:` in `plugin/src/settings.yml`
+   into Form Fields, not the whole file.
 5. Paste each file in `plugin/src/` into its matching Markup tab: `full.liquid`,
    `half_horizontal.liquid`, `half_vertical.liquid` and `quadrant.liquid`.
 6. Paste `plugin/serverless/pick.js` into the Serverless tab, with Node
    selected.
-7. Save, then use Force Refresh.
+7. Save, then check the first save. In the Markup editor's variables or data
+   view, confirm that the polled `quotes` and
+   `trmnl.plugin_settings.custom_fields_values` appear, and that the
+   Serverless output has `quote.text`. If not, stop and adjust
+   `plugin/serverless/pick.js` to match what TRMNL provides.
+8. Use Force Refresh.
 
 ## Verification
 
@@ -85,6 +102,12 @@ node --test "plugin/serverless/*.test.js"
   re-paste of Form Fields into TRMNL.
 - If the art is misaligned, the fallback font is not monospaced. Add an
   `@font-face` rule for a monospace font in the templates.
+- Renaming a game in `sources/games.yaml` changes its ids, so its quotes need
+  reviewing again. Approved quotes whose game is no longer listed are skipped
+  by the build, which prints how many.
+- A series page with a year in each heading (for example `Mass Effect 2
+  (2010)`) needs a `section` for each game, otherwise quotes have no speaker.
+  The fetch step warns about this.
 - A Wikiquote edit changes the revision id but not a quote's id, so approvals
   survive a refetch. If the wording changes, the quote gets a new id and needs
   reviewing again.

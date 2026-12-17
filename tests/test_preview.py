@@ -19,7 +19,7 @@ def test_full_escapes_and_credits():
 def test_full_shows_art_and_hides_when_null():
     assert "gq-art" in render("full", SAMPLE).split("</style>")[1]
     data = copy.deepcopy(SAMPLE)
-    data["art"] = None
+    data["art_text"] = None
     assert '<pre class="gq-art">' not in render("full", data)
     assert "/_____" in render("full", SAMPLE)
 
@@ -43,7 +43,7 @@ def test_half_horizontal_art_only_for_short_quotes():
 
 
 def test_error_and_fallback_messages():
-    err = {"quote": None, "art": None, "attribution": "A", "fallback": False,
+    err = {"quote": None, "art_text": None, "attribution": "A", "fallback": False,
            "error": "No quotes available"}
     for layout in ("full", "half_horizontal", "half_vertical", "quadrant"):
         assert "No quotes available" in render(layout, err)
@@ -57,5 +57,5 @@ def test_error_and_fallback_messages():
 def test_trmnlp_yml_matches_sample():
     import yaml
     cfg = yaml.safe_load(Path(".trmnlp.yml").read_text(encoding="utf-8"))
-    assert cfg["variables"]["art"] == SAMPLE["art"]
+    assert cfg["variables"]["art_text"] == SAMPLE["art_text"]
     assert cfg["variables"]["quote"]["text"] == SAMPLE["quote"]["text"]

@@ -19,7 +19,7 @@ test("random mode picks from all", () => {
   const r = run(fixture({ mode: "random" }), () => 0.99);
   assert.equal(r.quote.id, "3");
   assert.equal(r.fallback, false);
-  assert.equal(r.art, "ART");
+  assert.equal(r.art_text, "ART");
 });
 
 test("series mode filters by series_id", () => {
@@ -46,7 +46,7 @@ test("comma string multi-select works", () => {
 
 test("show_art string false hides art", () => {
   const r = run(fixture({ mode: "random", show_art: "false" }));
-  assert.equal(r.art, null);
+  assert.equal(r.art_text, null);
   assert.equal(toBool(false, true), false);
   assert.equal(toBool("true", false), true);
   assert.equal(toBool(undefined, true), true);
@@ -70,7 +70,7 @@ test("empty selection falls back", () => {
 test("missing settings defaults to random with art", () => {
   const r = run({ quotes: [q("1", "g1", "a")], art: { flask: "ART" } });
   assert.equal(r.quote.id, "1");
-  assert.equal(r.art, "ART");
+  assert.equal(r.art_text, "ART");
   assert.equal(r.fallback, false);
   assert.equal(r.attribution, "Quotes from Wikiquote, CC BY-SA 4.0");
 });
@@ -79,7 +79,7 @@ test("no quotes returns error object", () => {
   for (const input of [{}, { quotes: [] }]) {
     const r = run(input);
     assert.equal(r.quote, null);
-    assert.equal(r.art, null);
+    assert.equal(r.art_text, null);
     assert.equal(r.fallback, false);
     assert.equal(r.error, "No quotes available");
   }

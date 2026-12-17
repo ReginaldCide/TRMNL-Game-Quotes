@@ -8,8 +8,8 @@
       {% endif %}
       {% if fallback %}<span class="label label--small">Showing all games: your selection matched nothing</span>{% endif %}
     </div>
-    {% if art and quote.text.size <= 110 %}<div class="column">
-      <div class="gq-box" style="border:2px solid #000;padding:6px;display:inline-block"><pre class="gq-art">{{ art | escape }}</pre></div>
+    {% if art_text and quote.text.size <= 110 %}<div class="column">
+      <div class="gq-box" style="border:2px solid #000;padding:6px;display:inline-block"><pre class="gq-art">{{ art_text | escape }}</pre></div>
     </div>{% endif %}
   </div>
 </div>

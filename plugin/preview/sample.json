@@ -11,7 +11,7 @@
     "art": "lab-flask",
     "source_url": "https://en.wikiquote.org/w/index.php?oldid=1"
   },
-  "art": "      |   |\n      |   |\n      |   |\n      |   |\n     /     \\\n    /  o    \\\n   /     o   \\\n  /   ~~~~~   \\\n /_____________\\",
+  "art_text": "      |   |\n      |   |\n      |   |\n      |   |\n     /     \\\n    /  o    \\\n   /     o   \\\n  /   ~~~~~   \\\n /_____________\\",
   "attribution": "Quotes from Wikiquote, CC BY-SA 4.0",
   "fallback": false
 }
