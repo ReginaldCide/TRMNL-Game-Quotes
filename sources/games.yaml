@@ -1,0 +1,70 @@
+- page: Portal 2
+  game: Portal 2
+  series: Portal
+  art: lab-flask
+- page: Half-Life
+  section: Half-Life (1998)
+  game: Half-Life
+  series: Half-Life
+  art: wrench
+- page: Half-Life
+  section: Half-Life 2 (2004)
+  game: Half-Life 2
+  series: Half-Life
+  art: key
+- page: Half-Life
+  section: "Half-Life: Alyx (2020)"
+  game: "Half-Life: Alyx"
+  series: Half-Life
+  art: ghost
+- page: Metal Gear
+  section: Metal Gear Solid 2 (2001)
+  game: Metal Gear Solid 2
+  series: Metal Gear
+  art: shield
+- page: Metal Gear
+  section: "Metal Gear Solid 4: Guns of the Patriots (2008)"
+  game: "Metal Gear Solid 4: Guns of the Patriots"
+  series: Metal Gear
+  art: skull
+- page: Metal Gear
+  section: "Metal Gear Solid: Peace Walker (2010)"
+  game: "Metal Gear Solid: Peace Walker"
+  series: Metal Gear
+  art: controller
+- page: Fallout
+  section: Fallout 2 (1998)
+  game: Fallout 2
+  series: Fallout
+  art: car
+- page: Fallout
+  section: Fallout 3 (2008)
+  game: Fallout 3
+  series: Fallout
+  art: mountain
+- page: Fallout
+  section: "Fallout: New Vegas (2010)"
+  game: "Fallout: New Vegas"
+  series: Fallout
+  art: city
+- page: Fallout
+  section: Fallout 4 (2015)
+  game: Fallout 4
+  series: Fallout
+  art: tree
+- page: Mass Effect
+  game: Mass Effect
+  series: Mass Effect
+  art: planet
+- page: BioShock
+  game: BioShock
+  series: BioShock
+  art: potion
+- page: "The Elder Scrolls V: Skyrim"
+  game: "The Elder Scrolls V: Skyrim"
+  series: The Elder Scrolls
+  art: sword
+- page: Deus Ex
+  game: Deus Ex
+  series: Deus Ex
+  art: robot
