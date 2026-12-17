@@ -137,6 +137,11 @@ def option_lists(quotes: list[dict]) -> tuple[list[dict], list[dict]]:
 
 
 def update_settings(settings_path: Path, quotes: list[dict]) -> None:
+    """Refresh the select options in settings.yml.
+
+    Also writes form_fields.yml beside it: just the custom_fields list, ready
+    to paste into the plugin's Form Fields in TRMNL.
+    """
     settings_path = Path(settings_path)
     data = yaml.safe_load(settings_path.read_text(encoding="utf-8"))
     series_opts, game_opts = option_lists(quotes)
@@ -147,6 +152,9 @@ def update_settings(settings_path: Path, quotes: list[dict]) -> None:
             field["options"] = game_opts
     settings_path.write_text(
         yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    settings_path.with_name("form_fields.yml").write_text(
+        yaml.safe_dump(data["custom_fields"], sort_keys=False, allow_unicode=True),
+        encoding="utf-8")
 
 
 def _load_json(path: Path) -> dict:

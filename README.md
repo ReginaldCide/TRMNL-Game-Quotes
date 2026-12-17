@@ -37,7 +37,7 @@ The repository must stay public: TRMNL fetches `dist/quotes.json` from
 python3 -m tools.fetch     # fetch pages (cached in cache/), write review/candidates.json
 python3 -m tools.review    # approve, reject, edit or skip each new candidate
 python3 -m tools.build     # write dist/quotes.json and refresh the select options
-git add dist review plugin/src/settings.yml
+git add dist review plugin/src/settings.yml plugin/src/form_fields.yml
 git commit -m "Update quotes"
 git push
 ```
@@ -71,12 +71,16 @@ screenshots if Playwright and a browser are installed).
 Before you start, build and push the data: run the update cycle above so that
 `dist/quotes.json` exists on GitHub. Otherwise the polling URL returns 404.
 
+To have a Claude in Chrome session do the setup, point it at
+`docs/trmnl-browser-setup.md`. It covers every field, the paste method and the
+checks.
+
 1. In TRMNL, go to Plugins, then Private Plugin, and create a new one.
 2. Set the strategy to Polling and the refresh interval to 60 minutes.
 3. Set the polling URL to the raw GitHub address of `dist/quotes.json`, as in
    `plugin/src/settings.yml`.
-4. Paste only the list under `custom_fields:` in `plugin/src/settings.yml`
-   into Form Fields, not the whole file.
+4. Paste `plugin/src/form_fields.yml` into Form Fields. The build writes it:
+   it is the list under `custom_fields:` in `plugin/src/settings.yml`.
 5. Paste each file in `plugin/src/` into its matching Markup tab: `full.liquid`,
    `half_horizontal.liquid`, `half_vertical.liquid` and `quadrant.liquid`.
 6. Paste `plugin/serverless/pick.js` into the Serverless tab, with Node

@@ -190,3 +190,18 @@ def test_mark_random_limits_only_games_with_a_pool():
     assert quotes[1]["random"] is False
     assert "random" not in quotes[2]
     assert unknown == ["gone"]
+
+
+def test_update_settings_writes_form_fields(tmp_path):
+    path = tmp_path / "settings.yml"
+    shutil.copy(ROOT / "plugin" / "src" / "settings.yml", path)
+    update_settings(path, [quote("1", game="Alpha", series="A", game_id="alpha", series_id="a")])
+    text = (tmp_path / "form_fields.yml").read_text(encoding="utf-8")
+    assert text.startswith("- keyname:")
+    assert yaml.safe_load(text) == yaml.safe_load(path.read_text(encoding="utf-8"))["custom_fields"]
+
+
+def test_repo_form_fields_match_settings():
+    src = ROOT / "plugin" / "src"
+    fields = yaml.safe_load((src / "form_fields.yml").read_text(encoding="utf-8"))
+    assert fields == yaml.safe_load((src / "settings.yml").read_text(encoding="utf-8"))["custom_fields"]

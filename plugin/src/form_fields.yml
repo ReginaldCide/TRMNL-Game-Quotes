@@ -1,0 +1,56 @@
+- keyname: author_bio
+  field_type: author_bio
+  description: Shows one quote from a video game, with the speaker, the game, its
+    year of release and a small piece of ASCII art. Choose all games, a series or
+    particular games. Quotes come from Wikiquote and are licensed CC BY-SA 4.0.
+  category: games
+- keyname: mode
+  field_type: select
+  name: Choose quotes from
+  options:
+  - Random from all games: random
+  - From chosen series: series
+  - From chosen games: games
+  default: random
+- keyname: series
+  field_type: select
+  name: Series
+  multiple: true
+  optional: true
+  help_text: Used when the mode is From chosen series. Hold Ctrl or Cmd to pick more
+    than one.
+  options:
+  - BioShock: bioshock
+  - Deus Ex: deus_ex
+  - Fallout: fallout
+  - Half-Life: half_life
+  - Mass Effect: mass_effect
+  - Metal Gear: metal_gear
+  - Portal: portal
+  - The Elder Scrolls: the_elder_scrolls
+- keyname: games
+  field_type: select
+  name: Games
+  multiple: true
+  optional: true
+  help_text: Used when the mode is From chosen games. Hold Ctrl or Cmd to pick more
+    than one.
+  options:
+  - BioShock: bioshock
+  - Deus Ex: deus_ex
+  - Fallout 2: fallout_2
+  - Fallout 4: fallout_4
+  - 'Fallout: New Vegas': fallout_new_vegas
+  - Half-Life: half_life
+  - Half-Life 2: half_life_2
+  - 'Half-Life: Alyx': half_life_alyx
+  - Mass Effect: mass_effect
+  - Metal Gear Solid 2: metal_gear_solid_2
+  - 'Metal Gear Solid 4: Guns of the Patriots': metal_gear_solid_4_guns_of_the_patriots
+  - 'Metal Gear Solid: Peace Walker': metal_gear_solid_peace_walker
+  - Portal 2: portal_2
+  - 'The Elder Scrolls V: Skyrim': the_elder_scrolls_v_skyrim
+- keyname: show_art
+  field_type: boolean
+  name: Show ASCII art
+  default: true
