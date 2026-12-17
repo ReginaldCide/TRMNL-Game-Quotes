@@ -171,3 +171,22 @@ def test_allowed_game_ids_from_sources(tmp_path):
     path = tmp_path / "games.yaml"
     path.write_text("- {page: P, game: Half-Life 2, series: S, art: x}\n", encoding="utf-8")
     assert allowed_game_ids(path) == {"half_life_2"}
+
+
+def test_random_pools_from_sources(tmp_path):
+    from tools.build import random_pools
+    path = tmp_path / "games.yaml"
+    path.write_text(
+        '- {page: P, game: Deus Ex, series: S, art: x, random_pool: ["a", "b"]}\n'
+        "- {page: Q, game: Portal 2, series: T, art: y}\n", encoding="utf-8")
+    assert random_pools(path) == {"deus_ex": {"a", "b"}}
+
+
+def test_mark_random_limits_only_games_with_a_pool():
+    from tools.build import mark_random
+    quotes = [quote("a", game="Deus Ex"), quote("b", game="Deus Ex"), quote("c")]
+    unknown = mark_random(quotes, {"deus_ex": {"a", "gone"}})
+    assert "random" not in quotes[0]
+    assert quotes[1]["random"] is False
+    assert "random" not in quotes[2]
+    assert unknown == ["gone"]

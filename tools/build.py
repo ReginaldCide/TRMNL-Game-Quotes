@@ -38,12 +38,45 @@ def load_art(art_dir: Path) -> dict[str, str]:
     return art
 
 
-def allowed_game_ids(sources_path: Path) -> set[str]:
-    """Game ids (slug of each entry's game) listed in sources/games.yaml."""
+def _load_sources(sources_path: Path) -> list[dict]:
     data = yaml.safe_load(Path(sources_path).read_text(encoding="utf-8"))
     if isinstance(data, dict):
         data = data.get("games", [])
-    return {slug(entry["game"]) for entry in data or []}
+    return data or []
+
+
+def allowed_game_ids(sources_path: Path) -> set[str]:
+    """Game ids (slug of each entry's game) listed in sources/games.yaml."""
+    return {slug(entry["game"]) for entry in _load_sources(sources_path)}
+
+
+def random_pools(sources_path: Path) -> dict[str, set[str]]:
+    """Quote ids allowed in random mode, for games whose entry has random_pool."""
+    pools: dict[str, set[str]] = {}
+    for entry in _load_sources(sources_path):
+        if entry.get("random_pool") is not None:
+            pools.setdefault(slug(entry["game"]), set()).update(entry["random_pool"])
+    return pools
+
+
+def mark_random(quotes: list[dict], pools: dict[str, set[str]]) -> list[str]:
+    """Set "random": False on quotes left out of random mode.
+
+    A game with a pool keeps only the listed ids in random mode. Its other
+    quotes still show when the game or its series is chosen. Returns the pool
+    ids that match no quote, sorted.
+    """
+    found = set()
+    for q in quotes:
+        pool = pools.get(q["game_id"])
+        if pool is None:
+            continue
+        if q["id"] in pool:
+            found.add(q["id"])
+        else:
+            q["random"] = False
+    listed = set().union(*pools.values()) if pools else set()
+    return sorted(listed - found)
 
 
 def approved_quotes(candidates: dict, decisions: dict,
@@ -126,10 +159,12 @@ def main() -> int:
         decisions = _load_json(Path("review/decisions.json"))
         art = load_art(Path("art"))
         skipped: list = []
+        sources = Path("sources/games.yaml")
         quotes = approved_quotes(
             candidates, decisions,
-            allowed_game_ids=allowed_game_ids(Path("sources/games.yaml")),
+            allowed_game_ids=allowed_game_ids(sources),
             skipped=skipped)
+        unknown = mark_random(quotes, random_pools(sources))
         dataset = build_dataset(quotes, art, datetime.now(timezone.utc))
     except ArtError as exc:
         print(f"Error: {exc}", file=sys.stderr)
@@ -143,8 +178,13 @@ def main() -> int:
     if skipped:
         print(f"{len(skipped)} approved quotes skipped: their game is no longer "
               "in sources/games.yaml")
-    print(f"{len(quotes)} quotes, {len(series_opts)} series, "
-          f"{len(game_opts)} games, {len(dataset['art'])} art motifs")
+    if unknown:
+        print(f"{len(unknown)} random_pool ids in sources/games.yaml match no "
+              f"approved quote: {', '.join(unknown)}")
+    in_random = sum(1 for q in quotes if q.get("random", True))
+    print(f"{len(quotes)} quotes ({in_random} in random mode), "
+          f"{len(series_opts)} series, {len(game_opts)} games, "
+          f"{len(dataset['art'])} art motifs")
     return 0
 
 

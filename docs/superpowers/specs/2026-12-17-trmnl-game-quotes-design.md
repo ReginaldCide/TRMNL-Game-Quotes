@@ -121,6 +121,8 @@ A command-line walk through new candidates. For each one it shows the text, spea
 
 Art is stored once per motif, not per quote, to keep the file small.
 
+A quote may also carry `"random": false`. The build sets it on quotes of a game whose `sources/games.yaml` entry has a `random_pool`, for every quote not in that pool, so a game with a very large page does not crowd out the others in random mode.
+
 ### 7. ASCII art: `art/*.txt`
 
 A library of about 20 generic motifs, each at most 22 by 10 characters, plain ASCII. Several games can share one motif. No characters, logos or box art.
@@ -141,6 +143,7 @@ Serverless (Node 20, `plugin/serverless/pick.js`, pasted into the Serverless tab
 
 - Reads `input.quotes`, `input.art` and the form values from `input.trmnl.plugin_settings.custom_fields_values`.
 - Filters by mode. If the filter matches nothing (for example "chosen series" with none ticked), it picks from all quotes and sets `fallback: true`.
+- Random mode and the fallback leave out quotes with `"random": false`. These still show when their game or series is chosen.
 - Picks one quote at random and returns `{ quote, art_text, attribution, fallback }`. The art key is `art_text`, not `art`, so it cannot clash with the polled top-level `art` dictionary if TRMNL merges Serverless output into the polled data. Because the pick changes every run, the rendered screen changes on every refresh even though the JSON file does not.
 
 Templates (`plugin/src/*.liquid`):

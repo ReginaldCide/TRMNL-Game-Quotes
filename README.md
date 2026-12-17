@@ -48,6 +48,13 @@ page title), `game`, `series` and `art` (a file name in `art/`, without
 text without markup, for example `Half-Life 2 (2004)`. Use `python3 -m
 tools.fetch --refresh` to ignore the cache.
 
+To stop one game crowding out the rest in random mode, add `random_pool` to
+its entry: a list of quote ids, each in double quotes. Only those quotes appear
+in random mode, but all the game's approved quotes appear when the game or its
+series is chosen. Deus Ex uses this because its Wikiquote page is far larger
+than the others. The build prints how many quotes are in random mode and warns
+about any id that matches no approved quote.
+
 The tests run with:
 
 ```
@@ -88,6 +95,8 @@ Before you start, build and push the data: run the update cycle above so that
 - Changing Mode between random, series and games changes the pool the quote
   comes from. A saved series or game that no longer exists falls back to all
   quotes rather than showing nothing.
+- Random mode and the fallback leave out quotes marked `"random": false`.
+  Choosing their game or series brings them back.
 
 ## Known pitfalls
 

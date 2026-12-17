@@ -84,3 +84,32 @@ test("no quotes returns error object", () => {
     assert.equal(r.error, "No quotes available");
   }
 });
+
+test("random mode leaves out quotes marked random: false", () => {
+  const data = fixture({ mode: "random" });
+  data.quotes[2].random = false;
+  for (const v of [0, 0.5, 0.99]) {
+    assert.notEqual(run(data, () => v).quote.id, "3");
+  }
+});
+
+test("a chosen series or game keeps quotes marked random: false", () => {
+  const data = fixture({ mode: "series", series: ["b"] });
+  data.quotes[2].random = false;
+  assert.equal(run(data, () => 0).quote.id, "3");
+  data.trmnl.plugin_settings.custom_fields_values = { mode: "games", games: ["g3"] };
+  assert.equal(run(data, () => 0).quote.id, "3");
+});
+
+test("fallback picks from the random pool", () => {
+  const quotes = fixture({}).quotes;
+  quotes[2].random = false;
+  const f = filterQuotes(quotes, { mode: "series", series: ["gone"] });
+  assert.equal(f.fallback, true);
+  assert.deepEqual(f.pool.map((x) => x.id), ["1", "2"]);
+});
+
+test("random mode uses every quote if none are in the random pool", () => {
+  const quotes = fixture({}).quotes.map((x) => ({ ...x, random: false }));
+  assert.equal(filterQuotes(quotes, {}).pool.length, 3);
+});

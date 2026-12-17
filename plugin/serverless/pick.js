@@ -20,6 +20,13 @@ function toBool(value, dflt) {
   return dflt;
 }
 
+// Quotes marked "random": false are left out of random mode and the fallback,
+// but still show when their game or series is chosen.
+function randomPool(quotes) {
+  var pool = quotes.filter(function (q) { return q.random !== false; });
+  return pool.length > 0 ? pool : quotes;
+}
+
 function filterQuotes(quotes, settings) {
   var s = settings || {};
   var mode = s.mode;
@@ -32,10 +39,10 @@ function filterQuotes(quotes, settings) {
     key = "game_id";
     ids = toList(s.games);
   } else {
-    return { pool: quotes, fallback: false };
+    return { pool: randomPool(quotes), fallback: false };
   }
   var pool = quotes.filter(function (q) { return ids.indexOf(q[key]) !== -1; });
-  if (pool.length === 0) return { pool: quotes, fallback: true };
+  if (pool.length === 0) return { pool: randomPool(quotes), fallback: true };
   return { pool: pool, fallback: false };
 }
 

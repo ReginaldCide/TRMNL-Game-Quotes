@@ -86,3 +86,18 @@ def test_games_yaml_valid():
         assert entry["art"] in art_keys
     assert len(entries) >= 14
     assert len({e["series"] for e in entries}) >= 8
+
+
+def test_random_pools_name_approved_quotes():
+    from tools.build import approved_quotes, random_pools
+    entries = yaml.safe_load((ROOT / "sources" / "games.yaml").read_text(encoding="utf-8"))
+    for entry in entries:
+        for qid in entry.get("random_pool") or []:
+            assert isinstance(qid, str), f"quote the id {qid!r} in games.yaml"
+    candidates = json.loads((ROOT / "review" / "candidates.json").read_text(encoding="utf-8"))
+    decisions = json.loads((ROOT / "review" / "decisions.json").read_text(encoding="utf-8"))
+    by_game = {}
+    for q in approved_quotes(candidates, decisions):
+        by_game.setdefault(q["game_id"], set()).add(q["id"])
+    for game_id, ids in random_pools(ROOT / "sources" / "games.yaml").items():
+        assert ids <= by_game.get(game_id, set()), ids - by_game.get(game_id, set())
