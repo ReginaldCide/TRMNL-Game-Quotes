@@ -27,9 +27,9 @@ export WIKIQUOTE_CONTACT="you@example.com"
 header, which Wikimedia asks of automated clients. Fetching stops with an error
 if it is not set.
 
-After creating a public GitHub repository named `trmnl-game-quotes`, replace
-`GITHUB_USER` in `plugin/src/settings.yml` (the `polling_url` line) with your
-GitHub username.
+The repository must stay public: TRMNL fetches `dist/quotes.json` from
+`https://raw.githubusercontent.com/ReginaldCide/TRMNL-Game-Quotes/main/dist/quotes.json`
+(the `polling_url` in `plugin/src/settings.yml`) without signing in.
 
 ## The update cycle
 
@@ -62,8 +62,7 @@ screenshots if Playwright and a browser are installed).
 ## Creating the private plugin in TRMNL
 
 Before you start, build and push the data: run the update cycle above so that
-`dist/quotes.json` exists on GitHub, and replace `GITHUB_USER` in
-`plugin/src/settings.yml`. Otherwise the polling URL returns 404.
+`dist/quotes.json` exists on GitHub. Otherwise the polling URL returns 404.
 
 1. In TRMNL, go to Plugins, then Private Plugin, and create a new one.
 2. Set the strategy to Polling and the refresh interval to 60 minutes.

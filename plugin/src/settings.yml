@@ -2,7 +2,7 @@ name: Game Quotes
 strategy: polling
 refresh_interval: 60
 polling_verb: GET
-polling_url: https://raw.githubusercontent.com/GITHUB_USER/trmnl-game-quotes/main/dist/quotes.json
+polling_url: https://raw.githubusercontent.com/ReginaldCide/TRMNL-Game-Quotes/main/dist/quotes.json
 no_screen_padding: 'no'
 dark_mode: 'no'
 custom_fields:
