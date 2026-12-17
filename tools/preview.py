@@ -30,7 +30,8 @@ def wrap(layout: str, markup: str) -> str:
     return (
         "<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\">\n"
         f"<link rel=\"stylesheet\" href=\"{CSS}\">\n"
-        "<style>body{margin:0;background:#fff}</style></head><body>\n"
+        "<style>body{margin:0;background:#fff}</style></head>\n"
+        "<body class=\"environment trmnl\">\n"
         f"<div class=\"screen\"><div class=\"view view--{layout}\">\n"
         f"{markup}\n</div></div>\n</body></html>\n"
     )
