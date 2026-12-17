@@ -29,10 +29,13 @@ custom_fields:
     than one.
   options:
   - BioShock: bioshock
+  - Deus Ex: deus_ex
   - Fallout: fallout
   - Half-Life: half_life
   - Mass Effect: mass_effect
+  - Metal Gear: metal_gear
   - Portal: portal
+  - The Elder Scrolls: the_elder_scrolls
 - keyname: games
   field_type: select
   name: Games
@@ -42,12 +45,19 @@ custom_fields:
     than one.
   options:
   - BioShock: bioshock
+  - Deus Ex: deus_ex
   - Fallout 2: fallout_2
   - Fallout 4: fallout_4
+  - 'Fallout: New Vegas': fallout_new_vegas
   - Half-Life: half_life
   - Half-Life 2: half_life_2
+  - 'Half-Life: Alyx': half_life_alyx
   - Mass Effect: mass_effect
+  - Metal Gear Solid 2: metal_gear_solid_2
+  - 'Metal Gear Solid 4: Guns of the Patriots': metal_gear_solid_4_guns_of_the_patriots
+  - 'Metal Gear Solid: Peace Walker': metal_gear_solid_peace_walker
   - Portal 2: portal_2
+  - 'The Elder Scrolls V: Skyrim': the_elder_scrolls_v_skyrim
 - keyname: show_art
   field_type: boolean
   name: Show ASCII art

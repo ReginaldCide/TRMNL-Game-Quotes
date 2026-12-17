@@ -1,5 +1,41 @@
 {
+  "0055179a6c": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "00b3722c41": {
+    "edits": {},
+    "status": "rejected"
+  },
   "028524cf8b": {
+    "edits": {},
+    "status": "approved"
+  },
+  "02d7c76b64": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "0328b622c7": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "0367ecc2a4": {
+    "edits": {},
+    "status": "approved"
+  },
+  "03829ee2ad": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "039a1dd913": {
+    "edits": {},
+    "status": "approved"
+  },
+  "03b8c00f4d": {
+    "edits": {},
+    "status": "approved"
+  },
+  "03bc699e37": {
     "edits": {},
     "status": "approved"
   },
@@ -7,13 +43,49 @@
     "edits": {},
     "status": "approved"
   },
+  "040b8463ea": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "0468122947": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "0469069cf4": {
+    "edits": {},
+    "status": "approved"
+  },
   "0475e584b8": {
+    "edits": {},
+    "status": "approved"
+  },
+  "04b3e96fff": {
     "edits": {},
     "status": "approved"
   },
   "0523ba0e71": {
     "edits": {},
     "status": "approved"
+  },
+  "05c4e7a1da": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "06000b7e4a": {
+    "edits": {},
+    "status": "approved"
+  },
+  "064ecd810c": {
+    "edits": {},
+    "status": "approved"
+  },
+  "07a5ef363a": {
+    "edits": {},
+    "status": "approved"
+  },
+  "082bebd3ff": {
+    "edits": {},
+    "status": "rejected"
   },
   "084a9197c1": {
     "edits": {},
@@ -23,7 +95,19 @@
     "edits": {},
     "status": "approved"
   },
+  "0916c972e7": {
+    "edits": {},
+    "status": "approved"
+  },
+  "09baf091c9": {
+    "edits": {},
+    "status": "rejected"
+  },
   "0a01cf9814": {
+    "edits": {},
+    "status": "approved"
+  },
+  "0a35a11729": {
     "edits": {},
     "status": "approved"
   },
@@ -31,7 +115,35 @@
     "edits": {},
     "status": "approved"
   },
+  "0aca626a6e": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "0af8f86caf": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "0d1dbecadd": {
+    "edits": {},
+    "status": "approved"
+  },
   "0d4787d3da": {
+    "edits": {},
+    "status": "approved"
+  },
+  "0d695ef127": {
+    "edits": {},
+    "status": "approved"
+  },
+  "0da6ebe346": {
+    "edits": {},
+    "status": "approved"
+  },
+  "0e4113000c": {
+    "edits": {},
+    "status": "approved"
+  },
+  "0ede3a6e3d": {
     "edits": {},
     "status": "approved"
   },
@@ -39,7 +151,47 @@
     "edits": {},
     "status": "approved"
   },
+  "0f51d4d88c": {
+    "edits": {},
+    "status": "approved"
+  },
+  "0f6487ce62": {
+    "edits": {},
+    "status": "approved"
+  },
+  "109aac6488": {
+    "edits": {},
+    "status": "approved"
+  },
+  "10bd4555d6": {
+    "edits": {},
+    "status": "approved"
+  },
+  "10f23dc79c": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "1106950520": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "110e97bb20": {
+    "edits": {},
+    "status": "approved"
+  },
+  "11244a2d7f": {
+    "edits": {},
+    "status": "approved"
+  },
+  "122710369d": {
+    "edits": {},
+    "status": "rejected"
+  },
   "1290ac84b2": {
+    "edits": {},
+    "status": "approved"
+  },
+  "130bff75e0": {
     "edits": {},
     "status": "approved"
   },
@@ -51,7 +203,33 @@
     "edits": {},
     "status": "rejected"
   },
+  "1369f1b9c0": {
+    "edits": {},
+    "status": "approved"
+  },
+  "143e5a705b": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "14a83ff4d2": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "1506b81156": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "1526321199": {
+    "edits": {
+      "speaker": "Leo Gold"
+    },
+    "status": "approved"
+  },
   "1549cb8c97": {
+    "edits": {},
+    "status": "approved"
+  },
+  "15786844ed": {
     "edits": {},
     "status": "approved"
   },
@@ -59,9 +237,65 @@
     "edits": {},
     "status": "approved"
   },
+  "161a814b11": {
+    "edits": {},
+    "status": "approved"
+  },
+  "166b1c4c11": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "16a14289d8": {
+    "edits": {
+      "speaker": "Leo Gold"
+    },
+    "status": "approved"
+  },
+  "16f3409e6d": {
+    "edits": {},
+    "status": "approved"
+  },
+  "17ce562f69": {
+    "edits": {},
+    "status": "approved"
+  },
+  "1804e8b592": {
+    "edits": {
+      "speaker": "Leo Gold"
+    },
+    "status": "approved"
+  },
+  "183d6ecb81": {
+    "edits": {},
+    "status": "approved"
+  },
+  "196c88d79a": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "19908f4e13": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "1997bca5fc": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "19cb352f12": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "19e4be597e": {
+    "edits": {},
+    "status": "rejected"
+  },
   "1a39103b44": {
     "edits": {},
     "status": "approved"
+  },
+  "1a868dacac": {
+    "edits": {},
+    "status": "rejected"
   },
   "1abde0973d": {
     "edits": {},
@@ -71,6 +305,10 @@
     "edits": {},
     "status": "approved"
   },
+  "1b916aa670": {
+    "edits": {},
+    "status": "rejected"
+  },
   "1bf15974cf": {
     "edits": {},
     "status": "approved"
@@ -79,15 +317,241 @@
     "edits": {},
     "status": "approved"
   },
+  "1d8ef700dd": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "1dbef860c5": {
+    "edits": {},
+    "status": "approved"
+  },
+  "1e148bb0ce": {
+    "edits": {},
+    "status": "approved"
+  },
+  "1e38a60e4e": {
+    "edits": {},
+    "status": "rejected"
+  },
   "1e417b2e28": {
     "edits": {},
     "status": "approved"
   },
-  "20e39d83a6": {
+  "1e72798692": {
     "edits": {},
     "status": "approved"
   },
+  "1e8cf7f93b": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "1e98ca783a": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "1ec3d8371f": {
+    "edits": {},
+    "status": "approved"
+  },
+  "1f0a0bb247": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "1f4dbbb20d": {
+    "edits": {
+      "speaker": "Jock"
+    },
+    "status": "approved"
+  },
+  "1f8d25aae1": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "200aad39ad": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "20398157ec": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "2061c7a4f3": {
+    "edits": {
+      "text": "You've made your last delivery, kid. Sorry you got twisted up in this scene. From where you're kneeling, must seem like an 18-karat run of bad luck. Truth is, the game was rigged from the start."
+    },
+    "status": "approved"
+  },
+  "206565b210": {
+    "edits": {},
+    "status": "approved"
+  },
+  "20a9377a06": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "20d3e31870": {
+    "edits": {},
+    "status": "approved"
+  },
+  "20e39d83a6": {
+    "edits": {
+      "text": "Who needs to make it on Broadway? When you can make it here."
+    },
+    "status": "approved"
+  },
+  "21a452bf7d": {
+    "edits": {
+      "speaker": "Bob Page"
+    },
+    "status": "approved"
+  },
+  "21a59f7bcc": {
+    "edits": {},
+    "status": "approved"
+  },
+  "21a9198e59": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "2216c60a5f": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "2223414b85": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "2240689bfb": {
+    "edits": {
+      "text": "Despite all I've read about the Triads, I wasn't prepared to see them operating in the open, on the streets, and wearing uniforms. Doesn't the Chinese government care?"
+    },
+    "status": "approved"
+  },
+  "22a7aa283e": {
+    "edits": {},
+    "status": "approved"
+  },
+  "22e4e6d85e": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "2366da3c13": {
+    "edits": {},
+    "status": "approved"
+  },
+  "258b687261": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "25cb9c8c46": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "2608df4410": {
+    "edits": {},
+    "status": "approved"
+  },
+  "263a626334": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "266b63d7a5": {
+    "edits": {},
+    "status": "rejected"
+  },
   "26eb913f05": {
+    "edits": {},
+    "status": "approved"
+  },
+  "27731700f4": {
+    "edits": {},
+    "status": "approved"
+  },
+  "278502df24": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "278f9334c3": {
+    "edits": {},
+    "status": "approved"
+  },
+  "27b3fe05e6": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "27efc47c81": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "282e270db3": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "2947724e82": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "29fad06d44": {
+    "edits": {},
+    "status": "approved"
+  },
+  "2a1faa1530": {
+    "edits": {},
+    "status": "approved"
+  },
+  "2b474ecc5a": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "2ba9728e18": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "2c801a028d": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "2ca1a518b8": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "2cdbe244b7": {
+    "edits": {},
+    "status": "approved"
+  },
+  "2f5779566c": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "301d2697e1": {
+    "edits": {},
+    "status": "approved"
+  },
+  "3053f562f8": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "307dd3b80b": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "312ef9e655": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "31b51b367a": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "31bd044ecc": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "31f2fef72e": {
+    "edits": {},
+    "status": "approved"
+  },
+  "3203c340b7": {
     "edits": {},
     "status": "approved"
   },
@@ -95,9 +559,197 @@
     "edits": {},
     "status": "approved"
   },
+  "32c0815eae": {
+    "edits": {},
+    "status": "approved"
+  },
+  "330c6f2c4b": {
+    "edits": {},
+    "status": "approved"
+  },
+  "33261b8da9": {
+    "edits": {},
+    "status": "approved"
+  },
+  "34373137e1": {
+    "edits": {},
+    "status": "approved"
+  },
+  "35a44aac02": {
+    "edits": {},
+    "status": "approved"
+  },
+  "37b773274b": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "37b9ef007d": {
+    "edits": {
+      "text": "Tell me about the shipment and I'll order the troops to pick you up as a prisoner instead of a corpse."
+    },
+    "status": "approved"
+  },
+  "37df40f29f": {
+    "edits": {},
+    "status": "approved"
+  },
+  "3896baf6aa": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "3898f71f1e": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "389c31f907": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "389f0cf2b0": {
+    "edits": {},
+    "status": "approved"
+  },
+  "38d2bbaa9e": {
+    "edits": {},
+    "status": "approved"
+  },
+  "3900f8314f": {
+    "edits": {},
+    "status": "approved"
+  },
+  "39100d178e": {
+    "edits": {},
+    "status": "approved"
+  },
+  "39789c3e2f": {
+    "edits": {},
+    "status": "approved"
+  },
+  "398692823a": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "39e7bdf9af": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "39e9ee38a3": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "3a4d392478": {
+    "edits": {},
+    "status": "approved"
+  },
+  "3a7e6d7f71": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "3b2760dcc6": {
+    "edits": {
+      "speaker": "Leo Gold"
+    },
+    "status": "approved"
+  },
+  "3b7d8434a9": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "3c3011ca55": {
+    "edits": {},
+    "status": "approved"
+  },
   "3c4b32a82c": {
     "edits": {},
     "status": "approved"
+  },
+  "3d2447b9fc": {
+    "edits": {
+      "text": "You ooze in like an assassin and then you try to sneak out like a thief. You're no CIA spook. Who are you? Why have you come here? There's two ways to deal with a mystery... uncover it, or eliminate it."
+    },
+    "status": "approved"
+  },
+  "3d3d3aa29b": {
+    "edits": {},
+    "status": "approved"
+  },
+  "3de3fcbbe6": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "3df5c9a6f1": {
+    "edits": {},
+    "status": "approved"
+  },
+  "3ef78c6bc8": {
+    "edits": {
+      "speaker": "Leo Gold"
+    },
+    "status": "approved"
+  },
+  "3f89e0c1e6": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "40567ad6b5": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "40739e880e": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "4080d602d3": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "40b78df1b1": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "40b7e20759": {
+    "edits": {},
+    "status": "approved"
+  },
+  "418278c4e9": {
+    "edits": {},
+    "status": "approved"
+  },
+  "4228151344": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "42754aeb6a": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "42d7551d1a": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "43943ec4c4": {
+    "edits": {},
+    "status": "approved"
+  },
+  "443e36de0f": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "44ac51df14": {
+    "edits": {},
+    "status": "approved"
+  },
+  "44e41973ee": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "4517890ca2": {
+    "edits": {},
+    "status": "approved"
+  },
+  "45862f948d": {
+    "edits": {},
+    "status": "rejected"
   },
   "45ab150445": {
     "edits": {},
@@ -107,7 +759,103 @@
     "edits": {},
     "status": "approved"
   },
+  "47268e128e": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "47397f3ae0": {
+    "edits": {},
+    "status": "approved"
+  },
+  "474d611a14": {
+    "edits": {},
+    "status": "approved"
+  },
+  "47fe618523": {
+    "edits": {},
+    "status": "approved"
+  },
+  "480ee90579": {
+    "edits": {},
+    "status": "rejected"
+  },
   "4834e7f3ae": {
+    "edits": {},
+    "status": "approved"
+  },
+  "489f11e2d5": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "498f82c0ae": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "4bc1e71565": {
+    "edits": {},
+    "status": "approved"
+  },
+  "4c0f46e989": {
+    "edits": {},
+    "status": "approved"
+  },
+  "4c97c007ec": {
+    "edits": {},
+    "status": "approved"
+  },
+  "4cc5b3b202": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "4d62b87446": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "4d8c2618ab": {
+    "edits": {},
+    "status": "approved"
+  },
+  "4e034cd942": {
+    "edits": {},
+    "status": "approved"
+  },
+  "4e3101a09e": {
+    "edits": {},
+    "status": "approved"
+  },
+  "4ec0ac7393": {
+    "edits": {},
+    "status": "approved"
+  },
+  "4ed16d785e": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "4f3c4bf6f3": {
+    "edits": {},
+    "status": "approved"
+  },
+  "4fba85fa40": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "50930dee52": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "5204c5d6a9": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "524c04c81a": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "52a97f5755": {
+    "edits": {},
+    "status": "approved"
+  },
+  "53db05a6eb": {
     "edits": {},
     "status": "approved"
   },
@@ -115,13 +863,95 @@
     "edits": {},
     "status": "approved"
   },
+  "559c4e31e9": {
+    "edits": {},
+    "status": "approved"
+  },
+  "560bd3e681": {
+    "edits": {},
+    "status": "approved"
+  },
+  "561bd40e51": {
+    "edits": {},
+    "status": "approved"
+  },
+  "561fbffc52": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "5643c086ec": {
+    "edits": {},
+    "status": "approved"
+  },
+  "5680db6845": {
+    "edits": {},
+    "status": "approved"
+  },
+  "5775ba8bc8": {
+    "edits": {},
+    "status": "approved"
+  },
+  "5778fe2816": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "577b0a6cbb": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "57fbf02816": {
+    "edits": {},
+    "status": "approved"
+  },
+  "57ffa7ceb4": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "582cd7e37f": {
+    "edits": {},
+    "status": "approved"
+  },
+  "58b4908815": {
+    "edits": {
+      "speaker": "NSF terrorist"
+    },
+    "status": "approved"
+  },
+  "58c2d17ef0": {
+    "edits": {},
+    "status": "rejected"
+  },
   "595c650ef0": {
     "edits": {},
     "status": "approved"
   },
+  "597b688cbc": {
+    "edits": {},
+    "status": "approved"
+  },
+  "59a755fb89": {
+    "edits": {},
+    "status": "approved"
+  },
+  "59dbc268f0": {
+    "edits": {},
+    "status": "approved"
+  },
+  "59e7e4a329": {
+    "edits": {},
+    "status": "approved"
+  },
+  "5b90329429": {
+    "edits": {},
+    "status": "rejected"
+  },
   "5c357c3b10": {
     "edits": {},
     "status": "approved"
+  },
+  "5c860a0a17": {
+    "edits": {},
+    "status": "rejected"
   },
   "5dbea1196a": {
     "edits": {},
@@ -131,11 +961,205 @@
     "edits": {},
     "status": "approved"
   },
+  "5dc861428f": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "5e5a6bc69e": {
+    "edits": {},
+    "status": "approved"
+  },
+  "5f0580a97b": {
+    "edits": {},
+    "status": "approved"
+  },
+  "5f2fd1ca43": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "5f9b138b4c": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "604dff4b24": {
+    "edits": {},
+    "status": "approved"
+  },
+  "6050642522": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "606600a872": {
+    "edits": {},
+    "status": "approved"
+  },
   "62536e7139": {
     "edits": {},
     "status": "approved"
   },
+  "6261fe1fd3": {
+    "edits": {},
+    "status": "approved"
+  },
+  "62ee0396cd": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "633060f56d": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "63a3358211": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "6500f68505": {
+    "edits": {},
+    "status": "approved"
+  },
+  "6512c3c11b": {
+    "edits": {},
+    "status": "approved"
+  },
+  "6561869b46": {
+    "edits": {},
+    "status": "approved"
+  },
+  "661df8ac52": {
+    "edits": {},
+    "status": "approved"
+  },
+  "6668899307": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "678506ca7b": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "679460b035": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "67cf8394da": {
+    "edits": {},
+    "status": "approved"
+  },
+  "67ea503601": {
+    "edits": {},
+    "status": "approved"
+  },
+  "68169f7f32": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "686a45af64": {
+    "edits": {},
+    "status": "approved"
+  },
+  "690d4cfd62": {
+    "edits": {},
+    "status": "approved"
+  },
+  "692125c6de": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "69590b46ad": {
+    "edits": {},
+    "status": "approved"
+  },
+  "69cab029e8": {
+    "edits": {},
+    "status": "approved"
+  },
+  "69cba66a00": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "69f0ac16ef": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "6ab9a189ef": {
+    "edits": {},
+    "status": "approved"
+  },
+  "6b0ce152b7": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "6b79443ac6": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "6bc6d22165": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "6cb86bb33b": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "6cf1e0559f": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "6d6c34a921": {
+    "edits": {},
+    "status": "rejected"
+  },
   "6d976e06fd": {
+    "edits": {},
+    "status": "approved"
+  },
+  "6da7204e71": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "6dc56dca51": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "6e376384f4": {
+    "edits": {},
+    "status": "approved"
+  },
+  "6e41920254": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "6f5309e3a3": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "6fa0b9ed67": {
+    "edits": {
+      "text": "Yeah, the secret police. You're just bullies for a completely illegitimate government in Washington."
+    },
+    "status": "approved"
+  },
+  "710f1cc833": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "7168035b82": {
+    "edits": {},
+    "status": "approved"
+  },
+  "719ccc67e6": {
+    "edits": {},
+    "status": "approved"
+  },
+  "720846c612": {
+    "edits": {},
+    "status": "approved"
+  },
+  "726d875965": {
+    "edits": {},
+    "status": "approved"
+  },
+  "72777f1137": {
     "edits": {},
     "status": "approved"
   },
@@ -143,7 +1167,123 @@
     "edits": {},
     "status": "approved"
   },
+  "72ed161caf": {
+    "edits": {},
+    "status": "approved"
+  },
+  "737bd0bd87": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "743c1f23fe": {
+    "edits": {},
+    "status": "approved"
+  },
+  "7531f974a1": {
+    "edits": {},
+    "status": "approved"
+  },
+  "7576805f88": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "75d708bb6a": {
+    "edits": {},
+    "status": "approved"
+  },
+  "76385bfff0": {
+    "edits": {},
+    "status": "approved"
+  },
   "7681dfe042": {
+    "edits": {},
+    "status": "approved"
+  },
+  "76ab285577": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "76d120939e": {
+    "edits": {},
+    "status": "approved"
+  },
+  "76fd616a47": {
+    "edits": {},
+    "status": "approved"
+  },
+  "77432dd051": {
+    "edits": {},
+    "status": "approved"
+  },
+  "77511c443a": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "77ac85edef": {
+    "edits": {
+      "speaker": "NSF terrorist"
+    },
+    "status": "approved"
+  },
+  "77b45d23bd": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "77c8a41c1c": {
+    "edits": {
+      "speaker": "Leo Gold"
+    },
+    "status": "approved"
+  },
+  "77fbd0af61": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "783f195f30": {
+    "edits": {},
+    "status": "approved"
+  },
+  "788ac56972": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "79052f678d": {
+    "edits": {},
+    "status": "approved"
+  },
+  "7968321164": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "7a03fba88c": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "7a271561b8": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "7ac761cd48": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "7b2cebfd0d": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "7b60a2426f": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "7b6486037a": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "7bd831508f": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "7bd8fa9b92": {
     "edits": {},
     "status": "approved"
   },
@@ -151,7 +1291,59 @@
     "edits": {},
     "status": "approved"
   },
+  "7c7cb0e6ab": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "7d7c64d607": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "7e5f6fd855": {
+    "edits": {},
+    "status": "approved"
+  },
+  "7e62a7d0a4": {
+    "edits": {},
+    "status": "approved"
+  },
+  "7e8900001d": {
+    "edits": {},
+    "status": "approved"
+  },
+  "7eb49a2866": {
+    "edits": {},
+    "status": "approved"
+  },
   "7ef67f982d": {
+    "edits": {},
+    "status": "approved"
+  },
+  "7fe56fdb14": {
+    "edits": {},
+    "status": "approved"
+  },
+  "80a4bba951": {
+    "edits": {},
+    "status": "approved"
+  },
+  "81140bf7b3": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "8173449e46": {
+    "edits": {},
+    "status": "approved"
+  },
+  "8193a62086": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "81e3c53a7d": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "82b540c39a": {
     "edits": {},
     "status": "approved"
   },
@@ -159,7 +1351,129 @@
     "edits": {},
     "status": "approved"
   },
+  "83d05e3f35": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "83e6c438f8": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "840073a783": {
+    "edits": {
+      "text": "The separation of powers acknowledges the petty ambitions of individuals. That's its strength."
+    },
+    "status": "approved"
+  },
+  "84158432b6": {
+    "edits": {},
+    "status": "approved"
+  },
+  "84cc70fc32": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "85c6484feb": {
+    "edits": {},
+    "status": "approved"
+  },
+  "85d9deaddf": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "85f644dff6": {
+    "edits": {},
+    "status": "approved"
+  },
+  "860b79994c": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "86652c2df5": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "86b496020b": {
+    "edits": {},
+    "status": "approved"
+  },
+  "86e273958a": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "86e7e4b6ad": {
+    "edits": {},
+    "status": "approved"
+  },
+  "86ecf0e5e7": {
+    "edits": {},
+    "status": "approved"
+  },
+  "8738910501": {
+    "edits": {},
+    "status": "approved"
+  },
   "87458d73c8": {
+    "edits": {},
+    "status": "approved"
+  },
+  "87643dc2bc": {
+    "edits": {},
+    "status": "approved"
+  },
+  "87c47f73c6": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "8825f0ebb8": {
+    "edits": {},
+    "status": "approved"
+  },
+  "882da9194e": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "886c39f78c": {
+    "edits": {},
+    "status": "approved"
+  },
+  "88ff457225": {
+    "edits": {},
+    "status": "approved"
+  },
+  "891bd10fed": {
+    "edits": {},
+    "status": "approved"
+  },
+  "8935f0bc46": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "89650a049d": {
+    "edits": {},
+    "status": "approved"
+  },
+  "89b2f3d6e8": {
+    "edits": {},
+    "status": "approved"
+  },
+  "8a698a3b36": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "8a6de7a927": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "8a8989ca42": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "8ad39792fc": {
+    "edits": {},
+    "status": "approved"
+  },
+  "8ae80db40a": {
     "edits": {},
     "status": "approved"
   },
@@ -167,7 +1481,89 @@
     "edits": {},
     "status": "approved"
   },
+  "8b8f26460b": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "8c6dd18953": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "8ca8c16ce9": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "8cf9656947": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "8d363f83cd": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "8dce1e0c98": {
+    "edits": {},
+    "status": "approved"
+  },
+  "8e5ea4052b": {
+    "edits": {
+      "speaker": "Leo Gold"
+    },
+    "status": "approved"
+  },
+  "8f1374fcff": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "8f25b5afd2": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "8fbba7a240": {
+    "edits": {},
+    "status": "approved"
+  },
+  "8fdf0bc395": {
+    "edits": {},
+    "status": "approved"
+  },
+  "8ff1d05e0d": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "90152aaadd": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "90924a1e1d": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "909972f79d": {
+    "edits": {},
+    "status": "approved"
+  },
+  "90b09b8e71": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "90c2101a5a": {
+    "edits": {},
+    "status": "approved"
+  },
+  "90e9eb4b02": {
+    "edits": {},
+    "status": "approved"
+  },
   "91cd364b5f": {
+    "edits": {},
+    "status": "approved"
+  },
+  "928f9a59cb": {
+    "edits": {},
+    "status": "approved"
+  },
+  "931e841f31": {
     "edits": {},
     "status": "approved"
   },
@@ -175,7 +1571,29 @@
     "edits": {},
     "status": "approved"
   },
+  "93b3d7e5e6": {
+    "edits": {},
+    "status": "approved"
+  },
   "93e6dc08f0": {
+    "edits": {},
+    "status": "approved"
+  },
+  "942e750b9e": {
+    "edits": {
+      "text": "Don't let that \"horrible person\" thing discourage you - it's just a data point. If it makes you feel any better, science has now validated your birth mother's decision to abandon you on a doorstep."
+    },
+    "status": "approved"
+  },
+  "94d90e916a": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "957700f042": {
+    "edits": {},
+    "status": "approved"
+  },
+  "95868ca1ad": {
     "edits": {},
     "status": "approved"
   },
@@ -183,7 +1601,163 @@
     "edits": {},
     "status": "approved"
   },
+  "962297891e": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "96294f0565": {
+    "edits": {},
+    "status": "approved"
+  },
+  "96cc2884d3": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "96d3b1b537": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "96e35b746f": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "96e55d6cfd": {
+    "edits": {},
+    "status": "rejected"
+  },
   "9726dce8b2": {
+    "edits": {},
+    "status": "approved"
+  },
+  "995da1c137": {
+    "edits": {},
+    "status": "approved"
+  },
+  "99c4ea9068": {
+    "edits": {},
+    "status": "approved"
+  },
+  "9a6e1fe41e": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "9a902d9100": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "9aac9623b0": {
+    "edits": {},
+    "status": "approved"
+  },
+  "9b5cf7c0df": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "9b7569638f": {
+    "edits": {},
+    "status": "approved"
+  },
+  "9ce484376c": {
+    "edits": {},
+    "status": "approved"
+  },
+  "9d3e4c3d74": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "9dcd70d13d": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "9dee55337e": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "9e5981782c": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "9eab1cdba7": {
+    "edits": {},
+    "status": "approved"
+  },
+  "9fd9c2d26c": {
+    "edits": {},
+    "status": "approved"
+  },
+  "a058bf4a44": {
+    "edits": {},
+    "status": "approved"
+  },
+  "a185631bce": {
+    "edits": {},
+    "status": "approved"
+  },
+  "a1ac28f42a": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "a1c5a337e9": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "a26e658e58": {
+    "edits": {
+      "speaker": "Bob Page"
+    },
+    "status": "approved"
+  },
+  "a38b3c5d1b": {
+    "edits": {},
+    "status": "approved"
+  },
+  "a3e32cc4db": {
+    "edits": {},
+    "status": "approved"
+  },
+  "a438c021d3": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "a45e59f7f3": {
+    "edits": {},
+    "status": "approved"
+  },
+  "a4b7f991c2": {
+    "edits": {},
+    "status": "approved"
+  },
+  "a4d9977a0e": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "a50a2118a8": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "a53186796d": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "a549a11e3c": {
+    "edits": {},
+    "status": "approved"
+  },
+  "a5c388051b": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "a5ff893162": {
+    "edits": {
+      "text": "We're just giving ordinary people the same chance to survive as the bureaucrats in Washington."
+    },
+    "status": "approved"
+  },
+  "a6c300baae": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "a70208ff13": {
     "edits": {},
     "status": "approved"
   },
@@ -191,7 +1765,15 @@
     "edits": {},
     "status": "approved"
   },
+  "a729775b85": {
+    "edits": {},
+    "status": "approved"
+  },
   "a768300912": {
+    "edits": {},
+    "status": "approved"
+  },
+  "a7a331c217": {
     "edits": {},
     "status": "approved"
   },
@@ -199,11 +1781,123 @@
     "edits": {},
     "status": "approved"
   },
+  "a7ae1b9800": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "a7d64489b5": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "a855f49dd9": {
+    "edits": {},
+    "status": "approved"
+  },
+  "a880d63314": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "a8f971bb48": {
+    "edits": {},
+    "status": "approved"
+  },
+  "a8fa7a8072": {
+    "edits": {},
+    "status": "approved"
+  },
+  "a90c476c70": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "a9a60d98c2": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "a9b48906bf": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "a9bb5210ea": {
+    "edits": {},
+    "status": "approved"
+  },
   "aa92455e9d": {
     "edits": {},
     "status": "approved"
   },
+  "ab2e0807f9": {
+    "edits": {},
+    "status": "approved"
+  },
+  "ab8446c39d": {
+    "edits": {},
+    "status": "approved"
+  },
+  "abd5c586a8": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "ac23c38b10": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "ac9f0cc5d7": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "ad3a9ee6a8": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "ad565cd828": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "adb043953b": {
+    "edits": {},
+    "status": "approved"
+  },
+  "adf44ade9c": {
+    "edits": {},
+    "status": "approved"
+  },
+  "aec4d39932": {
+    "edits": {},
+    "status": "approved"
+  },
+  "aec5565b7f": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "af80d5dd39": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "af835bcb01": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "afdebb9aaa": {
+    "edits": {},
+    "status": "approved"
+  },
+  "b02f0e2da1": {
+    "edits": {},
+    "status": "approved"
+  },
+  "b048dc4ff3": {
+    "edits": {},
+    "status": "approved"
+  },
+  "b06e9fa292": {
+    "edits": {},
+    "status": "rejected"
+  },
   "b0a30ee686": {
+    "edits": {},
+    "status": "approved"
+  },
+  "b0f705963e": {
     "edits": {},
     "status": "approved"
   },
@@ -211,7 +1905,97 @@
     "edits": {},
     "status": "approved"
   },
+  "b14cc1c4e7": {
+    "edits": {},
+    "status": "approved"
+  },
+  "b154c6b25b": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "b242401201": {
+    "edits": {},
+    "status": "approved"
+  },
   "b250f434d7": {
+    "edits": {},
+    "status": "approved"
+  },
+  "b2d5031c7d": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "b328c3069c": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "b33bcc6af4": {
+    "edits": {},
+    "status": "approved"
+  },
+  "b3ee51299f": {
+    "edits": {},
+    "status": "approved"
+  },
+  "b402237d29": {
+    "edits": {},
+    "status": "approved"
+  },
+  "b42fd6e0b5": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "b50801911e": {
+    "edits": {
+      "text": "The order hasn't so much lasted as been continually revived... It's the IDEA that has lasted. The SYSTEM. Or the DESIRE, every thinking person's desire to give the world some decent organization."
+    },
+    "status": "approved"
+  },
+  "b50db2ca25": {
+    "edits": {},
+    "status": "approved"
+  },
+  "b611898192": {
+    "edits": {},
+    "status": "approved"
+  },
+  "b653635469": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "b6baa510bb": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "b799817f70": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "b7d41ecb51": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "b82afc139f": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "b83c9bbed0": {
+    "edits": {},
+    "status": "approved"
+  },
+  "b8483df59e": {
+    "edits": {},
+    "status": "approved"
+  },
+  "b8acb8005d": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "b988314a28": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "b9f851c549": {
     "edits": {},
     "status": "approved"
   },
@@ -219,7 +2003,101 @@
     "edits": {},
     "status": "approved"
   },
+  "ba37245027": {
+    "edits": {},
+    "status": "approved"
+  },
+  "ba84d58090": {
+    "edits": {
+      "text": "Number one: In 1945, corporations paid 50 percent of federal taxes. Now they pay about 5 percent. Number two: in 1900, 90 percent of Americans were self-employed; now it's about two percent."
+    },
+    "status": "approved"
+  },
+  "bb286000e3": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "bb7399b9c5": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "bbc6739c07": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "bbd08fdfa8": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "bc4659e4fb": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "bd3502d5f5": {
+    "edits": {},
+    "status": "approved"
+  },
+  "bd9181a3e2": {
+    "edits": {},
+    "status": "approved"
+  },
   "bdde7794ff": {
+    "edits": {},
+    "status": "approved"
+  },
+  "bee0ce6aeb": {
+    "edits": {},
+    "status": "approved"
+  },
+  "bef782e079": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "bf2b42aebf": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "bf3ab54eb6": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "bf490da34c": {
+    "edits": {},
+    "status": "approved"
+  },
+  "bfbfc25018": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "c179f8e336": {
+    "edits": {},
+    "status": "approved"
+  },
+  "c1a50dead6": {
+    "edits": {},
+    "status": "approved"
+  },
+  "c22f5479d8": {
+    "edits": {},
+    "status": "approved"
+  },
+  "c28989a161": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "c34b2300af": {
+    "edits": {},
+    "status": "approved"
+  },
+  "c38d0f14e4": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "c3c4a7f7be": {
+    "edits": {},
+    "status": "approved"
+  },
+  "c45462d696": {
     "edits": {},
     "status": "approved"
   },
@@ -227,7 +2105,219 @@
     "edits": {},
     "status": "approved"
   },
+  "c58993b66b": {
+    "edits": {},
+    "status": "approved"
+  },
+  "c5969df358": {
+    "edits": {
+      "text": "Don't believe me? It's all in the numbers. For a hundred years, there's been a conspiracy of plutocrats against ordinary people."
+    },
+    "status": "approved"
+  },
+  "c5c4c4cd73": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "c62f207fdd": {
+    "edits": {},
+    "status": "approved"
+  },
+  "c656403f4b": {
+    "edits": {},
+    "status": "approved"
+  },
+  "c6d138cb73": {
+    "edits": {},
+    "status": "approved"
+  },
+  "c7851b238a": {
+    "edits": {},
+    "status": "approved"
+  },
+  "c7c2a2743d": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "c7cedaceac": {
+    "edits": {},
+    "status": "rejected"
+  },
   "c8001e7138": {
+    "edits": {},
+    "status": "approved"
+  },
+  "c804a6554c": {
+    "edits": {},
+    "status": "approved"
+  },
+  "c810364119": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "c86b0c0454": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "c955362978": {
+    "edits": {},
+    "status": "approved"
+  },
+  "c959c8f0e2": {
+    "edits": {},
+    "status": "approved"
+  },
+  "ca570af0f4": {
+    "edits": {},
+    "status": "approved"
+  },
+  "ca834d0ded": {
+    "edits": {},
+    "status": "approved"
+  },
+  "cbea0db511": {
+    "edits": {},
+    "status": "approved"
+  },
+  "cc1ca80e39": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "cc37ff8d6a": {
+    "edits": {},
+    "status": "approved"
+  },
+  "ccf3e58f02": {
+    "edits": {},
+    "status": "approved"
+  },
+  "cd3f8ea0db": {
+    "edits": {},
+    "status": "approved"
+  },
+  "ce97b739f6": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "ce9d0a66a9": {
+    "edits": {},
+    "status": "approved"
+  },
+  "cf4ac7566c": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "cf89be5649": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "d0633d662e": {
+    "edits": {},
+    "status": "approved"
+  },
+  "d07d4f1fe1": {
+    "edits": {},
+    "status": "approved"
+  },
+  "d08dc9a2ec": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "d14b447ff0": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "d163e64c63": {
+    "edits": {},
+    "status": "approved"
+  },
+  "d175c4579f": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "d22b0dcc7e": {
+    "edits": {},
+    "status": "approved"
+  },
+  "d231636a2f": {
+    "edits": {
+      "text": "That's three of four... what's that look? You don't like it, do you? I don't need to be judged by you, by anyone! Screw you!! Screw all you fucking Doubters!!! Here's what I say to all of you!!!!"
+    },
+    "status": "approved"
+  },
+  "d2d21dc86d": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "d314c680ce": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "d3539e5467": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "d4a1b991db": {
+    "edits": {},
+    "status": "approved"
+  },
+  "d4bbf60254": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "d58e3b909f": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "d59dd56c01": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "d72eac0531": {
+    "edits": {},
+    "status": "approved"
+  },
+  "d76eb8dc12": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "d7d440a3d8": {
+    "edits": {},
+    "status": "approved"
+  },
+  "d7f3eec2e5": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "d853693397": {
+    "edits": {},
+    "status": "approved"
+  },
+  "d860f1cf26": {
+    "edits": {},
+    "status": "approved"
+  },
+  "d8dc45d4d3": {
+    "edits": {},
+    "status": "approved"
+  },
+  "d92030b386": {
+    "edits": {},
+    "status": "approved"
+  },
+  "d96989d6a2": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "d9b0c1d259": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "d9f9668931": {
+    "edits": {},
+    "status": "approved"
+  },
+  "d9faa16596": {
     "edits": {},
     "status": "approved"
   },
@@ -235,15 +2325,425 @@
     "edits": {},
     "status": "approved"
   },
+  "da93bd7074": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "daea2b28fc": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "db0163e27b": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "db1b0b2bfd": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "dba3c7f3e9": {
+    "edits": {},
+    "status": "approved"
+  },
+  "dc99b1fe7f": {
+    "edits": {},
+    "status": "approved"
+  },
+  "dcabb28e5e": {
+    "edits": {},
+    "status": "approved"
+  },
+  "dcb4572337": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "dd40907210": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "de96a8e3c8": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "df0f2627c5": {
+    "edits": {},
+    "status": "approved"
+  },
+  "df4d2577e2": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "dfb68d0d87": {
+    "edits": {},
+    "status": "approved"
+  },
+  "e018ff449f": {
+    "edits": {},
+    "status": "approved"
+  },
+  "e026dd1b9d": {
+    "edits": {},
+    "status": "approved"
+  },
+  "e03d23c419": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "e06ec2f617": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "e1d642355e": {
+    "edits": {},
+    "status": "approved"
+  },
+  "e2ea2b5ba2": {
+    "edits": {},
+    "status": "approved"
+  },
+  "e2ff7ef04f": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "e36682f6e2": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "e38cecc734": {
+    "edits": {},
+    "status": "approved"
+  },
+  "e3d0cf214f": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "e4177b1641": {
+    "edits": {
+      "speaker": "Jock"
+    },
+    "status": "approved"
+  },
+  "e4b5cb2f64": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "e509d67c72": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "e587c9a54b": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "e61c653f54": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "e6e25887b3": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "e6e8bc1560": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "e70e25d16e": {
+    "edits": {},
+    "status": "approved"
+  },
+  "e711a18c21": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "e72b9b4dee": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "e79fcae714": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "e84b28e850": {
+    "edits": {
+      "speaker": "HECU soldier"
+    },
+    "status": "approved"
+  },
+  "e99ce4bf31": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "ea06a106e6": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "eb1e571cc5": {
+    "edits": {},
+    "status": "approved"
+  },
+  "eb2455b5b6": {
+    "edits": {},
+    "status": "approved"
+  },
   "ebc1d65409": {
     "edits": {},
     "status": "approved"
+  },
+  "ebd7f2694a": {
+    "edits": {},
+    "status": "approved"
+  },
+  "ec2db42eb8": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "ec4d412af4": {
+    "edits": {},
+    "status": "approved"
+  },
+  "edbebd0afe": {
+    "edits": {},
+    "status": "approved"
+  },
+  "edd82cc371": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "eea3a3437c": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "eee17a952c": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "ef2a0e6079": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "efbe95377b": {
+    "edits": {},
+    "status": "approved"
+  },
+  "f0b211fd2b": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "f0c5bfb8f5": {
+    "edits": {},
+    "status": "approved"
+  },
+  "f0e0a29e7d": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "f1206052fa": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "f12f9f7556": {
+    "edits": {},
+    "status": "approved"
+  },
+  "f1782a51da": {
+    "edits": {},
+    "status": "approved"
+  },
+  "f192eafd7e": {
+    "edits": {},
+    "status": "approved"
+  },
+  "f1beb4f1c2": {
+    "edits": {},
+    "status": "approved"
+  },
+  "f1ce38922d": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "f2071e0d13": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "f2183f869b": {
+    "edits": {
+      "speaker": "Bob Page"
+    },
+    "status": "approved"
+  },
+  "f25c253b51": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "f2bac7f5f4": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "f2d8b4af4f": {
+    "edits": {
+      "text": "It's called consolidation. Strengthen governments and corporations, weaken individuals. With taxes, this can be done imperceptibly over time."
+    },
+    "status": "approved"
+  },
+  "f2e0ff759e": {
+    "edits": {},
+    "status": "approved"
+  },
+  "f337b977b0": {
+    "edits": {},
+    "status": "approved"
+  },
+  "f3a49c2722": {
+    "edits": {},
+    "status": "approved"
+  },
+  "f3c4abe129": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "f3cd92b316": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "f41f5da6bb": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "f4273d99e9": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "f4366c55ab": {
+    "edits": {},
+    "status": "rejected"
   },
   "f469872bf1": {
     "edits": {},
     "status": "approved"
   },
+  "f46dd78c10": {
+    "edits": {},
+    "status": "approved"
+  },
   "f4a6164ebb": {
+    "edits": {},
+    "status": "approved"
+  },
+  "f4b099255e": {
+    "edits": {},
+    "status": "approved"
+  },
+  "f60c9e611c": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "f698b29126": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "f6a70a7f2c": {
+    "edits": {},
+    "status": "approved"
+  },
+  "f70b3f3b34": {
+    "edits": {},
+    "status": "approved"
+  },
+  "f7be3070e0": {
+    "edits": {},
+    "status": "approved"
+  },
+  "f7e25a7b16": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "f82bb30c3d": {
+    "edits": {
+      "text": "He died for you, for YOU, you SON OF A BITCH!"
+    },
+    "status": "approved"
+  },
+  "f847656fde": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "f8957e85fd": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "f8bfab2cb2": {
+    "edits": {},
+    "status": "approved"
+  },
+  "f90de33c65": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "f91e3227b0": {
+    "edits": {},
+    "status": "approved"
+  },
+  "f93cc354ce": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "f9f5b7ca7a": {
+    "edits": {},
+    "status": "approved"
+  },
+  "fa65182a9b": {
+    "edits": {},
+    "status": "approved"
+  },
+  "fab3b428e8": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "fab3cea03f": {
+    "edits": {},
+    "status": "approved"
+  },
+  "faf188ab80": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "fb5dacdbf0": {
+    "edits": {},
+    "status": "approved"
+  },
+  "fbd85a13db": {
+    "edits": {},
+    "status": "approved"
+  },
+  "fc813a6134": {
+    "edits": {},
+    "status": "approved"
+  },
+  "fcb6af23a4": {
+    "edits": {},
+    "status": "approved"
+  },
+  "fcf7cc2af6": {
+    "edits": {},
+    "status": "approved"
+  },
+  "fd8bd5ba3e": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "fdf373c068": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "fe55c7d2db": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "ff17af59b2": {
+    "edits": {},
+    "status": "rejected"
+  },
+  "ffced8a1eb": {
     "edits": {},
     "status": "approved"
   }
