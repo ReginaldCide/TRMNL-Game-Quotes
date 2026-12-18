@@ -13,6 +13,7 @@ custom_fields:
     year of release and a small piece of ASCII art. Choose all games, a series or
     particular games. Quotes come from Wikiquote and are licensed CC BY-SA 4.0.
   category: games
+  email_address: trmnlgamequotesplugi.registrar650@passmail.net
 - keyname: mode
   field_type: select
   name: Choose quotes from

@@ -58,7 +58,7 @@ All files are under
 
 | Goes into | File | Check |
 |---|---|---|
-| Form Fields | `plugin/src/form_fields.yml` | First line `- keyname: author_bio`, second line `  name: About this plugin`, last line `  default: true`, has `keyname: hide_strong_language`, 63 lines |
+| Form Fields | `plugin/src/form_fields.yml` | First line `- keyname: author_bio`, second line `  name: About this plugin`, last line `  default: true`, has `keyname: hide_strong_language` and `email_address:`, 64 lines |
 | Markup: Full | `plugin/src/full.liquid` | Has `{% if art_text %}<div class="shrink-0">`, 16 lines |
 | Markup: Half Horizontal | `plugin/src/half_horizontal.liquid` | Has `quote.text.size <= 110`, 16 lines |
 | Markup: Half Vertical | `plugin/src/half_vertical.liquid` | Has `lg:value--large` but no `gq-box`, 11 lines |
