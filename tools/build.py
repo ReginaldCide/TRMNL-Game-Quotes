@@ -1,6 +1,7 @@
 """Build dist/quotes.json and the plugin select options from reviewed quotes."""
 
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -15,6 +16,14 @@ MAX_ROWS = 10
 ATTRIBUTION = "Quotes from Wikiquote, CC BY-SA 4.0"
 QUOTE_KEYS = ("id", "text", "speaker", "game", "game_id", "series",
               "series_id", "year", "art", "source_url")
+
+# Words that mark a quote as strong language. Whole words only, so "class" and
+# "assassin" are safe. The plugin hides these quotes unless the user opts in.
+STRONG_LANGUAGE = re.compile(
+    r"\b(?:\w*fuck\w*|\w*shit\w*|\w*bitch\w*|bastards?|(?:god)?damn\w*"
+    r"|(?:bad|dumb|hard|jack|smart)?ass(?:es|holes?)?|arse(?:s|holes?)?"
+    r"|crap\w*|piss\w*|cunts?|dickheads?|cocksuckers?|pricks?|twats?"
+    r"|wank\w*|bollocks|whores?|sluts?)\b", re.IGNORECASE)
 
 
 class ArtError(Exception):
@@ -98,6 +107,13 @@ def mark_random(quotes: list[dict], pools: dict[str, set[str]]) -> list[str]:
             q["random"] = False
     listed = set().union(*pools.values()) if pools else set()
     return sorted(listed - found)
+
+
+def mark_strong(quotes: list[dict]) -> None:
+    """Set "strong": True on quotes whose text holds strong language."""
+    for q in quotes:
+        if STRONG_LANGUAGE.search(q["text"]):
+            q["strong"] = True
 
 
 def approved_quotes(candidates: dict, decisions: dict,
@@ -195,6 +211,7 @@ def main() -> int:
             allowed_game_ids=allowed_game_ids(sources),
             skipped=skipped)
         unknown = mark_random(quotes, random_pools(sources))
+        mark_strong(quotes)
         dataset = build_dataset(quotes, art, datetime.now(timezone.utc))
         settings = yaml.safe_load(
             Path("plugin/src/settings.yml").read_text(encoding="utf-8"))
@@ -215,7 +232,14 @@ def main() -> int:
         print(f"{len(unknown)} random_pool ids in sources/games.yaml match no "
               f"approved quote: {', '.join(unknown)}")
     in_random = sum(1 for q in quotes if q.get("random", True))
-    print(f"{len(quotes)} quotes ({in_random} in random mode), "
+    strong = sum(1 for q in quotes if q.get("strong"))
+    only_strong = ({q["game"] for q in quotes}
+                   - {q["game"] for q in quotes if not q.get("strong")})
+    if only_strong:
+        print("Only strong language, so hidden by default: "
+              + ", ".join(sorted(only_strong)))
+    print(f"{len(quotes)} quotes ({in_random} in random mode, "
+          f"{strong} with strong language), "
           f"{len(series_opts)} series, {len(game_opts)} games, "
           f"{len(dataset['art'])} art motifs")
     return 0

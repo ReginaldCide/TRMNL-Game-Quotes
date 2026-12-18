@@ -113,3 +113,47 @@ test("random mode uses every quote if none are in the random pool", () => {
   const quotes = fixture({}).quotes.map((x) => ({ ...x, random: false }));
   assert.equal(filterQuotes(quotes, {}).pool.length, 3);
 });
+
+function strongFixture(settings) {
+  const data = fixture(settings);
+  data.quotes[0].strong = true;
+  data.quotes[2].strong = true;
+  return data;
+}
+
+function picks(data) {
+  return [...new Set([0, 0.4, 0.99].map((v) => run(data, () => v).quote.id))];
+}
+
+test("strong language is hidden by default in every mode", () => {
+  assert.deepEqual(picks(strongFixture({})), ["2"]);
+  assert.deepEqual(picks(strongFixture({ mode: "series", series: ["a"] })), ["2"]);
+  assert.deepEqual(picks(strongFixture({ mode: "games", games: ["g1", "g2"] })), ["2"]);
+  for (const v of [true, "true", "", null]) {
+    assert.deepEqual(picks(strongFixture({ hide_strong_language: v })), ["2"]);
+  }
+});
+
+test("turning the filter off shows strong language", () => {
+  for (const v of [false, "false"]) {
+    assert.deepEqual(picks(strongFixture({ hide_strong_language: v })), ["1", "2", "3"]);
+  }
+});
+
+test("a choice with only strong language falls back to clean quotes", () => {
+  const r = run(strongFixture({ mode: "games", games: ["g3"] }), () => 0.99);
+  assert.equal(r.quote.id, "2");
+  assert.equal(r.fallback, true);
+});
+
+test("strong language is never shown because nothing else is left", () => {
+  const data = fixture({});
+  data.quotes.forEach((x) => { x.strong = true; });
+  const r = run(data);
+  assert.equal(r.quote, null);
+  assert.equal(r.error, "No quotes available");
+  // Clean quotes outside the random pool come before strong ones inside it.
+  data.quotes[1].strong = false;
+  data.quotes[1].random = false;
+  assert.deepEqual(picks(data), ["2"]);
+});

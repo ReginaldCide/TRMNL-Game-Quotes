@@ -137,11 +137,13 @@ Form fields (`plugin/src/settings.yml`):
 - `series` (select, multiple): generated from the data.
 - `games` (select, multiple): generated from the data.
 - `show_art` (boolean): default true.
+- `hide_strong_language` (boolean): default true.
 - `author_bio`: what the plugin does, the source and the licence.
 
 Serverless (Node 20, `plugin/serverless/pick.js`, pasted into the Serverless tab):
 
 - Reads `input.quotes`, `input.art` and the form values from `input.trmnl.plugin_settings.custom_fields_values`.
+- Leaves out quotes with `"strong": true` in every mode, and in the fallback, unless `hide_strong_language` is off. The build sets that flag from a word list.
 - Filters by mode. If the filter matches nothing (for example "chosen series" with none ticked), it picks from all quotes and sets `fallback: true`.
 - Random mode and the fallback leave out quotes with `"random": false`. These still show when their game or series is chosen.
 - Picks one quote at random and returns `{ quote, art_text, attribution, fallback }`. The art key is `art_text`, not `art`, so it cannot clash with the polled top-level `art` dictionary if TRMNL merges Serverless output into the polled data. Because the pick changes every run, the rendered screen changes on every refresh even though the JSON file does not.

@@ -232,3 +232,45 @@ def test_repo_form_fields_have_mandatory_keys():
     src = ROOT / "plugin" / "src"
     check_form_fields(yaml.safe_load((src / "settings.yml").read_text(encoding="utf-8"))["custom_fields"])
     check_form_fields(yaml.safe_load((src / "form_fields.yml").read_text(encoding="utf-8")))
+
+
+@pytest.mark.parametrize("text", [
+    "This fucking place.", "FUCK!", "Bullshit.", "You son of a BITCH!", "Bastards!",
+    "Goddamn Splicers.", "Those damn killswitches.", "Twelve dumbass scientists.",
+    "Badass machines.", "New Age crap?", "What an asshole."])
+def test_mark_strong_flags_strong_language(text):
+    from tools.build import mark_strong
+    q = quote("a")
+    q["text"] = text
+    mark_strong([q])
+    assert q["strong"] is True
+
+
+@pytest.mark.parametrize("text", [
+    "A little more class.", "Pass the assassin a glass.", "They assigned us.",
+    "The whole city went to hell.", "Scrape the scrap.", "An embarrassing mass."])
+def test_mark_strong_leaves_clean_text(text):
+    from tools.build import mark_strong
+    q = quote("a")
+    q["text"] = text
+    mark_strong([q])
+    assert "strong" not in q
+
+
+def test_published_quotes_are_flagged_and_every_series_has_clean_ones():
+    import json
+    from tools.build import mark_strong
+    quotes = json.loads((ROOT / "dist" / "quotes.json").read_text(encoding="utf-8"))["quotes"]
+    fresh = [{k: v for k, v in q.items() if k != "strong"} for q in quotes]
+    mark_strong(fresh)
+    assert fresh == quotes
+    clean = [q for q in quotes if not q.get("strong")]
+    assert {q["series_id"] for q in clean} == {q["series_id"] for q in quotes}
+
+
+def test_hide_strong_language_setting_is_on_by_default():
+    src = ROOT / "plugin" / "src"
+    fields = yaml.safe_load((src / "form_fields.yml").read_text(encoding="utf-8"))
+    field = next(f for f in fields if f["keyname"] == "hide_strong_language")
+    assert field["field_type"] == "boolean"
+    assert field["default"] is True

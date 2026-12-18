@@ -20,6 +20,13 @@ function toBool(value, dflt) {
   return dflt;
 }
 
+// Quotes marked "strong": true hold strong language. They are left out of every
+// mode, and of the fallback, unless the user turns the setting off.
+function allowedQuotes(quotes, settings) {
+  if (!toBool(settings.hide_strong_language, true)) return quotes;
+  return quotes.filter(function (q) { return q.strong !== true; });
+}
+
 // Quotes marked "random": false are left out of random mode and the fallback,
 // but still show when their game or series is chosen.
 function randomPool(quotes) {
@@ -51,11 +58,12 @@ function run(input, rand) {
   var data = input || {};
   var attribution = data.attribution || DEFAULT_ATTRIBUTION;
   var quotes = data.quotes;
-  if (!Array.isArray(quotes) || quotes.length === 0) {
-    return { quote: null, art_text: null, attribution: attribution, fallback: false, error: "No quotes available" };
-  }
   var settings =
     (data.trmnl && data.trmnl.plugin_settings && data.trmnl.plugin_settings.custom_fields_values) || {};
+  quotes = Array.isArray(quotes) ? allowedQuotes(quotes, settings) : [];
+  if (quotes.length === 0) {
+    return { quote: null, art_text: null, attribution: attribution, fallback: false, error: "No quotes available" };
+  }
   var picked = filterQuotes(quotes, settings);
   var quote = picked.pool[Math.floor(random() * picked.pool.length)];
   var showArt = toBool(settings.show_art, true);

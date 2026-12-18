@@ -55,3 +55,9 @@
   field_type: boolean
   name: Show ASCII art
   default: true
+- keyname: hide_strong_language
+  field_type: boolean
+  name: Hide strong language
+  help_text: Leaves out quotes that contain swearing. A game with no other quotes,
+    such as Fallout 4, then shows quotes from all games instead.
+  default: true

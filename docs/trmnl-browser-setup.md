@@ -58,12 +58,12 @@ All files are under
 
 | Goes into | File | Check |
 |---|---|---|
-| Form Fields | `plugin/src/form_fields.yml` | First line `- keyname: author_bio`, second line `  name: About this plugin`, last line `  default: true`, 57 lines |
+| Form Fields | `plugin/src/form_fields.yml` | First line `- keyname: author_bio`, second line `  name: About this plugin`, last line `  default: true`, has `keyname: hide_strong_language`, 63 lines |
 | Markup: Full | `plugin/src/full.liquid` | Has `{% if art_text %}<div class="shrink-0">`, 16 lines |
 | Markup: Half Horizontal | `plugin/src/half_horizontal.liquid` | Has `quote.text.size <= 110`, 16 lines |
 | Markup: Half Vertical | `plugin/src/half_vertical.liquid` | Has `lg:value--large` but no `gq-box`, 11 lines |
 | Markup: Quadrant | `plugin/src/quadrant.liquid` | Has `value--xxsmall`, 11 lines |
-| Serverless (Node) | `plugin/serverless/pick.js` | First line `// TRMNL Serverless function: picks one quote according to the plugin settings.`, last line ends `module.exports = { run, toList, toBool, filterQuotes }; }`, 69 lines |
+| Serverless (Node) | `plugin/serverless/pick.js` | First line `// TRMNL Serverless function: picks one quote according to the plugin settings.`, last line ends `module.exports = { run, toList, toBool, filterQuotes }; }`, has `hide_strong_language`, 77 lines |
 
 The four templates look alike, so use the marker in
 the Check column to make sure each went into the right tab.
@@ -154,7 +154,12 @@ the Check column to make sure each went into the right tab.
       Games. Expect a Deus Ex quote.
    4. Set the mode to **Random from all games** and turn **Show ASCII art**
       off. Expect no art box.
-   5. Put it back: mode **Random from all games**, **Show ASCII art** on, and
+   5. Check that **Hide strong language** is there and on. Set the mode to
+      **From chosen games** and tick only **Fallout 4**. Expect the "Showing
+      all games" note above a quote from any game, with no swearing. Do not
+      turn the setting off.
+   6. Put it back: mode **Random from all games**, **Show ASCII art** and
+      **Hide strong language** on, and
       nothing ticked under Series or Games. Save.
 
 ## Report

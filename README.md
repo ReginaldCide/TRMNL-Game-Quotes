@@ -55,6 +55,11 @@ series is chosen. Deus Ex uses this because its Wikiquote page is far larger
 than the others. The build prints how many quotes are in random mode and warns
 about any id that matches no approved quote.
 
+The build marks quotes that contain strong language with `"strong": true`, using
+the word list `STRONG_LANGUAGE` in `tools/build.py`. The plugin hides them in
+every mode unless the user turns off "Hide strong language". The build names any
+game that has no other quotes.
+
 The tests run with:
 
 ```
@@ -102,6 +107,8 @@ checks.
   quotes rather than showing nothing.
 - Random mode and the fallback leave out quotes marked `"random": false`.
   Choosing their game or series brings them back.
+- Quotes marked `"strong": true` never appear, in any mode, while Hide strong
+  language is on.
 
 ## Known pitfalls
 
