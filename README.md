@@ -63,7 +63,8 @@ node --test plugin/serverless/pick.test.js
 ```
 
 `python3 -m tools.preview` is an optional local check. It renders the four
-templates from `plugin/preview/sample.json` into `preview-out/` (and takes
+templates from `plugin/preview/sample.json` into `preview-out/`, each for the
+original TRMNL, TRMNL X and TRMNL X in portrait (and takes
 screenshots if Playwright and a browser are installed).
 
 ## Creating the private plugin in TRMNL

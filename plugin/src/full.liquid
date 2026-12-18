@@ -1,14 +1,14 @@
-<style>.gq-art{font-family:"DejaVu Sans Mono","Liberation Mono","Courier New",monospace;white-space:pre;line-height:1.1;margin:0}</style>
+<style>.gq-art{font-family:"DejaVu Sans Mono","Liberation Mono","Courier New",monospace;white-space:pre;line-height:1.1;margin:0}.screen--lg .gq-art{font-size:28px}</style>
 <div class="layout">
-  <div class="columns">
-    <div class="column">
-      {% if error %}<span class="value value--small">{{ error | escape }}</span>
-      {% else %}<span class="value value--small">{{ quote.text | escape }}</span>
-      <span class="label">{% if quote.speaker %}{{ quote.speaker | escape }}, {{ quote.game | escape }} ({{ quote.year }}){% else %}{{ quote.game | escape }} ({{ quote.year }}){% endif %}</span>
+  <div class="flex flex--row portrait:flex--col flex--center-y gap--large w--full">
+    <div class="flex flex--col flex--left gap--small grow">
+      {% if error %}<span class="value value--small lg:value--base">{{ error | escape }}</span>
+      {% else %}<span class="value value--small {% if quote.text.size > 120 %}lg:value--base{% else %}lg:value--large{% endif %}">{{ quote.text | escape }}</span>
+      <span class="label lg:label--large">{% if quote.speaker %}{{ quote.speaker | escape }}, {{ quote.game | escape }} ({{ quote.year }}){% else %}{{ quote.game | escape }} ({{ quote.year }}){% endif %}</span>
       {% endif %}
-      {% if fallback %}<span class="label label--small">Showing all games: your selection matched nothing</span>{% endif %}
+      {% if fallback %}<span class="label label--small lg:label--base">Showing all games: your selection matched nothing</span>{% endif %}
     </div>
-    {% if art_text %}<div class="column">
+    {% if art_text %}<div class="shrink-0">
       <div class="gq-box" style="border:2px solid #000;padding:6px;display:inline-block"><pre class="gq-art">{{ art_text | escape }}</pre></div>
     </div>{% endif %}
   </div>

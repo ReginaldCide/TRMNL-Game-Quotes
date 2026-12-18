@@ -150,7 +150,7 @@ Templates (`plugin/src/*.liquid`):
 
 - Full: the quote large on the left, then `Speaker, Game (Year)`, with the art in a bordered box on the right. A small footer shows the attribution.
 - Half horizontal: as full, with the art smaller or hidden if the quote is long.
-- Half vertical and quadrant: no art. The quote is truncated cleanly if it is too long.
+- Half vertical and quadrant: no art. The whole quote is shown, in a smaller size when it is long.
 - The art block uses `<pre>` with a forced monospace font. The TRMNL Framework's own fonts are proportional pixel fonts and must not be used for the art.
 
 ## Licensing and attribution

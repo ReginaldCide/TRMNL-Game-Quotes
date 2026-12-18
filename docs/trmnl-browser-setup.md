@@ -59,13 +59,13 @@ All files are under
 | Goes into | File | Check |
 |---|---|---|
 | Form Fields | `plugin/src/form_fields.yml` | First line `- keyname: author_bio`, second line `  name: About this plugin`, last line `  default: true`, 57 lines |
-| Markup: Full | `plugin/src/full.liquid` | Has `{% if art_text %}<div class="column">`, 16 lines |
+| Markup: Full | `plugin/src/full.liquid` | Has `{% if art_text %}<div class="shrink-0">`, 16 lines |
 | Markup: Half Horizontal | `plugin/src/half_horizontal.liquid` | Has `quote.text.size <= 110`, 16 lines |
-| Markup: Half Vertical | `plugin/src/half_vertical.liquid` | Has `truncate: 140`, 11 lines |
-| Markup: Quadrant | `plugin/src/quadrant.liquid` | Has `truncate: 90`, 11 lines |
+| Markup: Half Vertical | `plugin/src/half_vertical.liquid` | Has `lg:value--large` but no `gq-box`, 11 lines |
+| Markup: Quadrant | `plugin/src/quadrant.liquid` | Has `value--xxsmall`, 11 lines |
 | Serverless (Node) | `plugin/serverless/pick.js` | First line `// TRMNL Serverless function: picks one quote according to the plugin settings.`, last line ends `module.exports = { run, toList, toBool, filterQuotes }; }`, 69 lines |
 
-The four templates all start with the same `<style>` line, so use the marker in
+The four templates look alike, so use the marker in
 the Check column to make sure each went into the right tab.
 
 ## Steps
